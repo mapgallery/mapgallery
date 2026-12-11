@@ -177,7 +177,9 @@ a:hover { text-decoration-thickness: 2px; }
   position: absolute; left: .7rem; bottom: .7rem; width: min(42%, 150px); aspect-ratio: 5 / 2;
   background: #fff; border-radius: var(--r-md); box-shadow: 0 6px 18px -6px rgb(11 47 74 / .3);
 }
-.card__logo.logo-panel img { width: 240%; mix-blend-mode: normal; }
+.card__logo.logo-panel img {
+  width: var(--logo-w); left: var(--logo-x); top: var(--logo-y); translate: none; mix-blend-mode: normal;
+}
 
 /* ---------- prose ---------- */
 .prose > * + h2 { margin-top: 2em; }

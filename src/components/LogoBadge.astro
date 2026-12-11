@@ -1,9 +1,18 @@
 ---
 // A customer story's client logo, pinned as a white badge on its photo (see `.card__logo`).
+// The banner is zoomed so the logo itself fills the badge (src/lib/logo-fit.ts).
 // Its alt text is the client's name (`coverAlt`).
 import Cover from './Cover.astro';
+import { logoFit } from '../lib/logo-fit';
 import type { Post } from '../lib/site';
-interface Props { data: Post['data']; sizes?: string }
-const { data, sizes = '360px' } = Astro.props;
+interface Props { data: Post['data']; badgeWidth?: number } // the badge's widest CSS width, for image sizes
+const { data, badgeWidth = 150 } = Astro.props;
+const fit = await logoFit(data.path);
+const px = Math.round(fit.width * badgeWidth);
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 ---
-{(data.cover || data.coverAnimated) && <span class="card__logo logo-panel"><Cover data={data} alt={data.coverAlt} widths={[400, 800]} sizes={sizes} /></span>}
+{(data.cover || data.coverAnimated) && (
+  <span class="card__logo logo-panel" style={`--logo-w: ${pct(fit.width)}; --logo-x: ${pct(fit.left)}; --logo-y: ${pct(fit.top)}`}>
+    <Cover data={data} alt={data.coverAlt} widths={[px, Math.min(px * 2, 1256)]} sizes={`${px}px`} />
+  </span>
+)}

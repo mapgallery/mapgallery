@@ -96,7 +96,7 @@ const articleLd = post && {
       <figure class="wrap entry__cover">
         <div class="entry__photo">
           <Image src={photo} alt="" widths={[640, 960, 1400]} sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)" quality={70} loading="eager" fetchpriority="high" />
-          {post.data.logoCover && <LogoBadge data={post.data} sizes="530px" />}
+          {post.data.logoCover && <LogoBadge data={post.data} badgeWidth={220} />}
         </div>
       </figure>
     ) : (d.cover || d.coverAnimated) && (
