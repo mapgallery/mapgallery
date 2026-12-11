@@ -49,7 +49,29 @@ Tags: `klantverhalen` (Onze klanten), `nieuws` (Nieuws), `vacature`. Set `hidden
 
 ## Deploying
 
-The workflow in `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**. `public/CNAME` keeps the custom domain. `indexnow.yml` still runs daily against `/sitemap.xml`.
+The site is published from `main` of [mapgallery/mapgallery](https://github.com/mapgallery/mapgallery) to GitHub Pages at https://mapgallery.eu. GitHub builds it: there is no upload step.
+
+1. Check the build locally: `npm run build` must pass. Optionally look at the result with `npm run preview -- --port 4322`.
+2. Commit and push:
+   ```sh
+   git add -A
+   git commit -m "Describe the change"
+   git push
+   ```
+3. The push starts `.github/workflows/deploy.yml`, which builds the site with `withastro/action` and publishes it. This takes about 30 seconds to 2 minutes. Follow it under the repository's **Actions** tab, or with `gh run watch`.
+4. Check the live site. If the browser still shows the old version, reload with Ctrl+Shift+R.
+
+The workflow can also be started by hand: **Actions → Deploy to GitHub Pages → Run workflow**.
+
+Settings this relies on:
+
+- **Settings → Pages → Source** is **GitHub Actions**, not "Deploy from a branch".
+- `public/CNAME` holds the custom domain (`mapgallery.eu`). Don't remove it.
+- `indexnow.yml` pings IndexNow daily with `/sitemap.xml`, using the `INDEXNOW_KEY` repository secret. The matching key file is `public/f763444c34ae41cb8706f7cb1c53ec67.txt`.
+
+Rolling back: the last Publii version of the site is tagged `publii-final`. To return to it, run `git push --force origin publii-final:main` and set the Pages source back to **Deploy from a branch** (`main`, `/`). To undo a single change instead, use `git revert <commit>` and push.
+
+`CLAUDE.md` (notes for Claude Code) is in `.gitignore` and stays local.
 
 ## Origin
 
