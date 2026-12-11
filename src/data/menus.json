@@ -1,0 +1,111 @@
+{
+  "mainMenu": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Kaartviewer",
+      "href": "/kaartviewer/"
+    },
+    {
+      "label": "Klanten",
+      "href": "/tags/klantverhalen/"
+    },
+    {
+      "label": "Vergelijken",
+      "href": null,
+      "items": [
+        {
+          "label": "Keuzehulp",
+          "href": "/kaartviewer/kaartviewer-keuzehulp/"
+        },
+        {
+          "label": "Overstappen",
+          "href": "/webgis/overstappen/"
+        }
+      ]
+    },
+    {
+      "label": "Over MapGallery",
+      "href": null,
+      "items": [
+        {
+          "label": "Wat is een webGIS?",
+          "href": "/webgis/"
+        },
+        {
+          "label": "Alle data op één plek",
+          "href": "/alle-data-op-een-plek/"
+        },
+        {
+          "label": "Eenvoudig in gebruik",
+          "href": "/zo-werkt-mapgallery/iedereen-kan-ermee-werken/"
+        },
+        {
+          "label": "In 2D & 3D",
+          "href": "/zo-werkt-mapgallery/maak-direct-zichtbaar-in-2d-and-3d/"
+        },
+        {
+          "label": "Documentatie",
+          "href": "https://docs.mapgallery.eu/",
+          "divider": true
+        },
+        {
+          "label": "GeoStyler kookboek",
+          "href": "https://geostyler.mapgallery.eu/"
+        }
+      ]
+    }
+  ],
+  "footerMenu": [
+    {
+      "label": "Kaartviewer",
+      "href": "/kaartviewer/"
+    },
+    {
+      "label": "Wat is een webGIS?",
+      "href": "/webgis/"
+    },
+    {
+      "label": "Alle data op één plek",
+      "href": "/alle-data-op-een-plek/"
+    },
+    {
+      "label": "Klanten",
+      "href": "/tags/klantverhalen/"
+    },
+    {
+      "label": "Nieuws",
+      "href": "/tags/nieuws/"
+    },
+    {
+      "label": "Kaartviewer keuzehulp",
+      "href": "/kaartviewer/kaartviewer-keuzehulp/"
+    },
+    {
+      "label": "Overstappen",
+      "href": "/webgis/overstappen/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Privacybeleid",
+      "href": "/privacybeleid/"
+    },
+    {
+      "label": "ISO 27001-certificaat",
+      "href": "https://certchecker.dnv.com/certificate/v0/C845712"
+    }
+  ],
+  "footerDocs": [
+    {
+      "label": "Documentatie",
+      "href": "https://docs.mapgallery.eu/"
+    },
+    {
+      "label": "GeoStyler kookboek",
+      "href": "https://geostyler.mapgallery.eu/"
+    }
+  ]
+}

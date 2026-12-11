@@ -1,0 +1,56 @@
+[
+  {
+    "src": "/media/clients/veiligheidsregio-brabant-noord.png",
+    "alt": "Veiligheidsregio Brabant-Noord"
+  },
+  {
+    "src": "/media/clients/van-t-hek.png",
+    "alt": "Van 't Hek",
+    "href": "/van-t-hek-groep/"
+  },
+  {
+    "src": "/media/clients/het-waterschapshuis.png",
+    "alt": "Het Waterschapshuis",
+    "href": "/afvalwater-prognoseviewer/"
+  },
+  {
+    "src": "/media/clients/gemeente-haarlem.png",
+    "alt": "Gemeente Haarlem",
+    "href": "/gemeente-haarlem/"
+  },
+  {
+    "src": "/media/clients/de-zaansche-molen.png",
+    "alt": "De Zaansche Molen"
+  },
+  {
+    "src": "/media/clients/bres.png",
+    "alt": "BRES"
+  },
+  {
+    "src": "/media/clients/westfries-archief.png",
+    "alt": "Westfries Archief",
+    "href": "/westfries-archief/"
+  },
+  {
+    "src": "/media/clients/planbureau-voor-de-leefomgeving.png",
+    "alt": "Planbureau voor de Leefomgeving",
+    "href": "/startanalyse-aardgasvrije-buurten-2025/"
+  },
+  {
+    "src": "/media/clients/woonzorgwijzer.png",
+    "alt": "WoonZorgwijzer",
+    "href": "/woonzorgwijzer-50/"
+  },
+  {
+    "src": "/media/clients/veiligheidsregio-utrecht.png",
+    "alt": "Veiligheidsregio Utrecht"
+  },
+  {
+    "src": "/media/clients/nipv.png",
+    "alt": "NIPV"
+  },
+  {
+    "src": "/media/clients/politie.png",
+    "alt": "Politie"
+  }
+]

@@ -1,0 +1,17 @@
+---
+// An entry's cover: optimised through astro:assets, or (for animated WebP) served as-is from public/.
+import { Image } from 'astro:assets';
+import type { Post, Page } from '../lib/site';
+interface Props {
+  data: (Post | Page)['data'];
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+  alt?: string;
+}
+const { data, widths, sizes, eager = false, alt = data.coverAlt } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+{data.cover
+  ? <Image src={data.cover} alt={alt} widths={widths} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : undefined} />
+  : data.coverAnimated && <img src={data.coverAnimated} alt={alt} loading={loading} decoding="async" fetchpriority={eager ? 'high' : undefined} />}

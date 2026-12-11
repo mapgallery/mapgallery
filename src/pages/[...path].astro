@@ -1,0 +1,215 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import PostCard from '../components/PostCard.astro';
+import { faqLd } from '../lib/faq';
+import type { FaqEntry } from '../lib/markdown-blocks';
+import LogoBadge from '../components/LogoBadge.astro';
+import home from '../data/home.json';
+import {
+  getPosts, tagsWithPosts, formatDate, tagName, authorName, summary, pageTitle, absUrl, addressLines,
+  SITE, ORG_ID, type Post, type Page,
+} from '../lib/site';
+
+export async function getStaticPaths() {
+  const [posts, pages, listed] = await Promise.all([getCollection('posts'), getCollection('pages'), getPosts()]);
+  const byPath = new Map(pages.map((p) => [p.data.path, p]));
+  const tagPages = new Set(tagsWithPosts(listed).map((t) => t.slug));
+  return [...posts, ...pages].map((entry) => {
+    const tag = entry.collection === 'posts' ? entry.data.tags[0] : undefined;
+    // The URL is the entry's folder (see src/content.config.ts). Files astro:assets can't process
+    // (video, animated WebP) go in public/media/<that folder>/.
+    const path = entry.id;
+    if (entry.data.coverAnimated && !entry.data.coverAnimated.startsWith(`/media/${path}/`)) throw new Error(`${entry.data.path}: put coverAnimated in public/media/${path}/`);
+    return {
+      params: { path },
+      props: {
+        entry,
+        parent: byPath.get(entry.data.path.replace(/[^/]+\/$/, '')),
+        children: entry.collection === 'pages' ? entry.data.children.map((p) => {
+          const child = byPath.get(p);
+          if (!child) throw new Error(`${entry.data.path} lists a missing child page: ${p}`);
+          return child;
+        }) : [],
+        relatedTag: tag,
+        tagPages,
+        related: tag ? listed.filter((p) => p.id !== entry.id && p.data.tags.includes(tag)).slice(0, 3) : [],
+      },
+    };
+  });
+}
+
+interface Props { entry: Post | Page; parent?: Page; children: Page[]; relatedTag?: string; related: Post[]; tagPages: Set<string> }
+const { entry, parent, children, relatedTag, related, tagPages } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const faq: FaqEntry[] = remarkPluginFrontmatter.faq ?? []; // from :::faq blocks (src/lib/markdown-blocks.ts)
+const d = entry.data;
+const post = entry.collection === 'posts' ? (entry as Post) : null;
+const page = entry.collection === 'pages' ? (entry as Page) : null;
+
+// The sidebar holds the share links (posts) and the demo box; the contact page has its own card instead.
+const hasAside = !page?.data.contactCard;
+
+// A customer story's photo beats its wide logo banner, as cover and share image.
+const photo = post?.data.photo;
+const shareImage = photo?.src ?? d.cover?.src ?? d.coverAnimated;
+const url = absUrl(d.path);
+const share = encodeURIComponent(url);
+const articleLd = post && {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  author: { '@type': 'Person', name: authorName(post.data.author) },
+  publisher: { '@id': ORG_ID },
+  mainEntityOfPage: url,
+  ...(shareImage && { image: absUrl(shareImage) }),
+};
+---
+<Base
+  title={d.metaTitle || pageTitle(d.title)}
+  description={d.metaDescription || summary(entry)}
+  image={shareImage}
+  robots={d.hidden ? 'noindex, follow' : d.robots}
+  type={post ? 'article' : 'website'}
+  jsonLd={[articleLd, faqLd(faq)].filter((d) => !!d)}
+>
+  <article class="entry">
+    <header class="wrap entry__head">
+      {parent && <p class="entry__crumb"><a class="chip" href={parent.data.path}>{parent.data.title}</a></p>}
+      {post && (
+        <p class="entry__meta">
+          <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+          {post.data.tags.map((t) => tagPages.has(t)
+            ? <a class="chip" href={`/tags/${t}/`}>{tagName(t)}</a>
+            : <span class="chip">{tagName(t)}</span>)}
+        </p>
+      )}
+      <h1>{d.title}</h1>
+      {d.lead && <p class="entry__lead">{d.lead}</p>}
+    </header>
+
+    {photo ? (
+      <figure class="wrap entry__cover">
+        <div class="entry__photo">
+          <Image src={photo} alt="" widths={[640, 960, 1400]} sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)" quality={70} loading="eager" fetchpriority="high" />
+          {post.data.logoCover && <LogoBadge data={post.data} sizes="530px" />}
+        </div>
+      </figure>
+    ) : (d.cover || d.coverAnimated) && (
+      <figure class:list={['wrap entry__cover', { 'entry__cover--raw': !d.cover, 'entry__cover--logo': post?.data.logoCover }]}>
+        <Cover data={d} widths={[640, 960, 1400]} sizes="(min-width: 1240px) 1200px, 100vw" eager />
+      </figure>
+    )}
+
+    <div class:list={['wrap entry__layout', { 'entry__layout--aside': hasAside }]}>
+      <div class="entry__main">
+        <div class="prose entry__body">
+          <Content />
+        </div>
+
+        {page?.data.contactCard && (
+          <div class="panel contact-card">
+            <div>
+              <h2>E-mail</h2>
+              <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            </div>
+            <div>
+              <h2>Adres</h2>
+              <address>{addressLines.map((l) => <>{l}<br /></>)}</address>
+            </div>
+          </div>
+        )}
+
+        {children.length > 0 && (
+          <nav class="children" aria-labelledby="children-title">
+            <h2 id="children-title">Lees verder</h2>
+            <ul>
+              {children.map((c) => (
+                <li><a href={c.data.path}>{c.data.title}</a><p>{summary(c)}</p></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+
+      {hasAside && <aside class="entry__aside">
+        {post && (
+          <p class="share">
+            Delen
+            <a class="chip" href={`https://www.linkedin.com/sharing/share-offsite/?url=${share}`} rel="noopener">LinkedIn</a>
+            <a class="chip" href={`mailto:?subject=${encodeURIComponent(d.title)}&body=${share}`}>E-mail</a>
+          </p>
+        )}
+        <div class="panel demo">
+          <p class="demo__title">{SITE.name}</p>
+          <ul class="checks demo__checks">{home.hero.checks.map((c) => <li>{c}</li>)}</ul>
+          <a class="btn demo__btn" href={home.hero.primary.href}>{home.hero.primary.label}</a>
+          <a class="demo__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+      </aside>}
+    </div>
+  </article>
+
+  {related.length > 0 && relatedTag && (
+    <section class="wrap related-wrap">
+      <div class="panel">
+        <h2>Meer {tagName(relatedTag).toLowerCase()}</h2>
+        <div class="card-grid related">{related.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .entry { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--space); }
+  .entry__crumb { margin-bottom: 1.25rem; font-size: .92rem; }
+  .entry__crumb a::before { content: '‹'; margin-right: .4rem; }
+  .entry__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--muted); font-size: .92rem; margin-bottom: 1.25rem; }
+  .entry__meta time { margin-right: .5rem; }
+  .entry h1 { font-size: clamp(2.5rem, 5.5vw, 3.9rem); letter-spacing: -.035em; }
+  .entry__lead { font-size: 1.3rem; line-height: 1.5; color: var(--muted); margin-top: 1.25rem; }
+  .entry__cover { margin-block: 2.5rem 3.5rem; }
+  /* Same 1200px column as the rest of the site: text on the left, a sidebar on the right. */
+  .entry__head > *, .entry__layout:not(.entry__layout--aside) .entry__body { max-width: 50rem; }
+  .entry__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  @media (min-width: 960px) {
+    .entry__layout--aside { grid-template-columns: minmax(0, 1fr) 300px; gap: 5.5rem; align-items: start; }
+    .entry__aside { position: sticky; top: 6rem; }
+  }
+  .entry__aside { display: grid; gap: 1.5rem; }
+  .demo { padding: 1.75rem; }
+  .demo__title { font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); margin: 0 0 1rem; }
+  .demo__checks { margin-bottom: 1.5rem; color: var(--text); }
+  .demo__btn { width: 100%; justify-content: center; }
+  .demo__mail { display: block; margin-top: .85rem; text-align: center; font-size: .92rem; }
+  .entry__cover > :global(img) { width: 100%; border-radius: var(--r-lg); }
+  .entry__photo { position: relative; }
+  .entry__photo > :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 25%; border-radius: var(--r-lg); outline: 1px solid var(--line); outline-offset: -1px; }
+  .entry__photo :global(.card__logo.logo-panel) { left: 1.25rem; bottom: 1.25rem; width: min(36%, 220px); }
+  @media (prefers-color-scheme: dark) { .entry__cover--logo :global(img) { background: #fff; } }
+  .entry__cover--raw :global(img) { width: auto; max-width: min(100%, 640px); margin-inline: auto; border-radius: var(--r-md); }
+
+  .contact-card {
+    margin-top: 2.5rem; padding: 2rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem;
+  }
+  .contact-card h2 { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: .4rem; }
+  .contact-card p, .contact-card address { margin: 0; font-style: normal; font-size: 1.2rem; }
+
+  .children { margin-top: 3.5rem; }
+  .children h2 { font-size: 1.5rem; }
+  .children ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  .children li { position: relative; padding: 1.1rem 1.35rem; background: var(--soft); border-radius: var(--r-md); transition: background-color .15s; }
+  .children li:hover { background: var(--soft-2); }
+  .children li a { font-weight: 600; font-size: 1.1rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+  .children li a::after { content: ''; position: absolute; inset: 0; }
+  .children li p { margin: .25rem 0 0; color: var(--muted); font-size: .97rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+
+  .share { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--muted); font-size: .92rem; }
+  .related-wrap { margin-bottom: var(--space); }
+  .related { margin-top: 1.5rem; }
+</style>

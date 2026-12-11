@@ -1,0 +1,252 @@
+/* MapGallery — product-first, precise.
+   One typeface (Funnel Sans). Brand colours from the logo: navy for ink and dark bands, blue for action,
+   green and orange only as small accents. Small radii; sections are separated by hairlines. */
+
+:root {
+  --ink: #0b2f4a;          /* headings, logo navy */
+  --text: #2a3a48;         /* body copy */
+  --muted: #5d6e7c;
+  --paper: #ffffff;
+  --soft: #f2f6fa;         /* tinted panels */
+  --soft-2: #e6eef6;       /* hover / nested tint */
+  --line: #e2e9f0;
+  --blue: #1f6fb2;         /* links + primary buttons (AA on white) */
+  --blue-bright: #3d90d5;  /* brand blue, for large marks only */
+  --green: #8fb83a;
+  --orange: #ef8f1f;
+  --sky: #43b2e8;
+  --focus: #ef8f1f;
+  --navy: #0b2f4a;         /* fixed brand navy (footer, bands), same in dark mode */
+  --on-blue: #ffffff;
+  --shadow-float: 0 30px 60px -20px rgb(11 47 74 / .28), 0 12px 24px -12px rgb(11 47 74 / .18);
+  --shadow-rest: 0 1px 2px rgb(11 47 74 / .05);  /* chips, panels, cards at rest */
+  --shadow-hover: 0 10px 28px -14px rgb(11 47 74 / .25);
+
+  --font: 'Funnel Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --page: min(1200px, 100% - 2 * var(--gutter));
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --measure: 66ch;
+  /* distance from the viewport edge to the page column, for full-bleed media */
+  --bleed: max(var(--gutter), (100vw - 1200px) / 2);
+  --r-sm: 6px;             /* chips, buttons */
+  --r-md: 10px;            /* cards, media */
+  --r-lg: 14px;            /* panels, large media */
+  --space: clamp(4.5rem, 9vw, 8rem);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eef3f8;
+    --text: #c5d1dc;
+    --muted: #8fa1b1;
+    --paper: #0b1824;
+    --soft: #112332;
+    --soft-2: #17303f;
+    --line: #1d3344;
+    --blue: #6cb4ec;
+    --on-blue: #0b1824;
+    --shadow-float: 0 30px 60px -20px rgb(0 0 0 / .6);
+    --shadow-hover: 0 10px 28px -14px rgb(0 0 0 / .6);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video, svg { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4, h5 {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin: 0 0 .5em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); letter-spacing: -.035em; line-height: 1.02; }
+h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); letter-spacing: -.03em; }
+h3 { font-size: 1.3rem; letter-spacing: -.01em; }
+h4, h5 { font-size: 1.1rem; letter-spacing: -.005em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: var(--page); margin-inline: auto; }
+.section { padding-block: var(--space); }
+.simple-page { padding-block: clamp(3rem, 8vw, 6rem) var(--space); }
+.simple-page > * { max-width: 50rem; }
+/* a soft tinted panel, inset from the page edges */
+.panel { background: var(--soft); border-radius: var(--r-lg); padding: clamp(2rem, 5vw, 4.5rem); }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--ink); }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--paper); padding: .5rem 1rem; border-radius: var(--r-sm); }
+.skip:focus { top: 1rem; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .5em;
+  font: 500 1rem/1 var(--font);
+  padding: .95em 1.45em;
+  border-radius: 8px;
+  border: 1.5px solid var(--blue);
+  background: var(--blue);
+  color: var(--on-blue);
+  text-decoration: none;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn--outlined { background: transparent; color: var(--ink); border-color: color-mix(in srgb, var(--ink) 22%, transparent); }
+.btn--outlined:hover { background: var(--soft); border-color: var(--ink); color: var(--ink); }
+/* buttons on a navy band */
+.btn--light { background: #fff; border-color: #fff; color: var(--navy); }
+.btn--light:hover { background: var(--blue-bright); border-color: var(--blue-bright); color: #fff; }
+.btn--ghost { background: transparent; border-color: rgb(255 255 255 / .35); color: #fff; }
+.btn--ghost:hover { background: rgb(255 255 255 / .1); border-color: #fff; color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ---------- check list ---------- */
+.checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; font-size: .95rem; color: var(--muted); }
+.checks li { display: flex; align-items: center; gap: .5rem; }
+.checks li::before {
+  content: ''; width: 1.1rem; height: 1.1rem; flex: none; border-radius: 50%;
+  background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+/* ---------- cards ---------- */
+.card-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+/* card: picture on top, text below (post cards and homepage sector cards) */
+.card {
+  display: flex; flex-direction: column; gap: 1rem; padding: .6rem .6rem 1.25rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-rest); transition: border-color .2s, box-shadow .2s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--blue) 30%, var(--line)); box-shadow: var(--shadow-hover); }
+.card__body { padding-inline: .6rem; }
+.card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-md); }
+.card__media:not(.logo-panel) > img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .4s ease; }
+.card:hover .card__media:not(.logo-panel) > img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .card:hover .card__media:not(.logo-panel) > img { transform: none; } }
+/* an icon chip followed by a muted label */
+.icon-label { display: flex; align-items: center; gap: .6rem; margin: 0 0 .85rem; font-size: .95rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+/* whole card clickable via its heading link */
+.stretched { position: relative; }
+.stretched h3 a { color: var(--ink); text-decoration: none; }
+.stretched h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.stretched:hover h3 a { color: var(--blue); }
+
+/* small square icon on a tint of --c (set per item with tint() from src/lib/icons.ts) */
+.icon-chip {
+  display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--r-sm);
+  color: var(--navy); background: color-mix(in srgb, var(--c) 35%, #fff);
+}
+
+/* soft pill link: breadcrumb, tags, share */
+.chip { display: inline-flex; padding: .3rem .8rem; border-radius: var(--r-sm); background: var(--soft); color: var(--ink); font-weight: 500; text-decoration: none; }
+.chip:hover { background: var(--soft-2); }
+
+/* A customer-story logo banner (1256×328, logo centred in white space, see `logoCover`) shown
+   as the picture: zoom past the white space onto the logo. Needs a sized box. */
+.logo-panel { position: relative; overflow: hidden; background: var(--soft); }
+.logo-panel img {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 150%; max-width: none; height: auto; mix-blend-mode: multiply;
+}
+
+/* logo artwork has a transparent background made for white: give it a white plate in dark mode */
+@media (prefers-color-scheme: dark) {
+  .logo-plate, .prose .logo-section a { background: #fff; padding: .35rem .6rem; border-radius: var(--r-sm); }
+  .logo-panel { background: #fff; }
+}
+
+/* the client logo pinned on a picture (LogoBadge): a white badge, zoomed further onto the logo.
+   Doubled class so it beats .logo-panel regardless of source order. */
+.card__logo.logo-panel {
+  position: absolute; left: .7rem; bottom: .7rem; width: min(42%, 150px); aspect-ratio: 5 / 2;
+  background: #fff; border-radius: var(--r-md); box-shadow: 0 6px 18px -6px rgb(11 47 74 / .3);
+}
+.card__logo.logo-panel img { width: 240%; mix-blend-mode: normal; }
+
+/* ---------- prose ---------- */
+.prose > * + h2 { margin-top: 2em; }
+.prose > * + h3, .prose > * + h4, .prose > * + h5 { margin-top: 1.7em; }
+.prose h2 { font-size: 1.85rem; }
+.prose h3 { font-size: 1.35rem; }
+.prose ul, .prose ol { padding-left: 1.2em; margin: 0 0 1.2em; }
+.prose li { margin-bottom: .35em; }
+.prose li > p { margin: 0; }
+.prose li::marker { color: var(--blue-bright); }
+.prose img, .prose video { width: 100%; border-radius: var(--r-md); margin: 2rem 0; background: var(--soft); }
+.prose blockquote { margin: 2rem 0; padding: 1.25rem 1.5rem; background: var(--soft); border-radius: var(--r-md); font-size: 1.15rem; color: var(--ink); }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.prose code { font-size: .9em; background: var(--soft); padding: .1em .4em; border-radius: 6px; }
+.prose .btn { margin: .25rem .5rem .25rem 0; }
+.prose p:has(> .btn) { margin-block: 1.75rem; }
+.prose .table-scroll {
+  overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid var(--line); border-radius: var(--r-md);
+  /* tables scroll sideways inside their own box on narrow screens; a shadow on the right edge shows
+     there is more, and the paper-coloured cover (scrolling with the content) hides it at the end */
+  background:
+    linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--muted) 45%, transparent), transparent) right / .9rem 100% no-repeat scroll;
+}
+/* wide comparison tables: keep the first column (the name) in view while scrolling */
+.prose .table-scroll--wide table { min-width: 48rem; }
+.prose .table-scroll--wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: inset -1px 0 var(--line); }
+.prose .table-scroll--wide thead th:first-child { background: var(--soft); }
+.prose table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.4; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .65rem .7rem; border-bottom: 1px solid var(--line); }
+.prose tr:last-child td { border-bottom: 0; }
+.prose thead th { color: var(--ink); font-weight: 600; background: var(--soft); }
+.prose .featured { margin: 2.5rem 0; padding: 1.25rem 1.5rem; background: var(--soft); border: 1px solid var(--line); border-radius: var(--r-md); font-size: .95rem; color: var(--muted); }
+.prose .featured p { margin: 0; }
+.prose .logo-section { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin: 1.5rem 0 2rem; }
+.prose .logo-section img { width: 120px; margin: 0; background: none; border-radius: 0; filter: grayscale(1); opacity: .75; }
+.prose .logo-section a:hover img { filter: none; opacity: 1; }
+
+/* ---------- FAQ (details), a ruled list ---------- */
+.faq { margin: 1rem 0 2rem; border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; gap: 1.5rem; align-items: center;
+  padding: 1.2rem 0;
+  font-weight: 500; font-size: 1.08rem; line-height: 1.35; color: var(--ink);
+}
+.faq__item summary:hover { color: var(--blue); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: '+'; flex: none; display: grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-radius: var(--r-sm);
+  border: 1px solid var(--line); color: var(--blue); font-size: 1.15rem; line-height: 1;
+  transition: transform .2s;
+}
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__answer { padding: 0 2.75rem 1.35rem 0; max-width: var(--measure); }
+.faq__answer p:last-child { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---- protocols panel (Markdown include, see src/lib/protocols.ts): grouped chips on a soft panel.
+   Doubled classes so the .prose list and heading styles don't apply inside it. ---- */
+.panel.protocols { padding: clamp(1.5rem, 3vw, 2.25rem); margin: 1.75rem 0 2rem; }
+.protocols .protocols__title { font-size: 1.15rem; letter-spacing: -.01em; margin: 0 0 1.5rem; }
+.protocols .protocols__label { font-size: .95rem; margin: 0 0 .75rem; } /* .icon-label does the rest; this beats .prose h4 */
+.protocols .protocols__group + .protocols__group { padding-top: 1.25rem; margin-top: 1.25rem; border-top: 1px solid var(--line); }
+.protocols .protocols__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.protocols .protocols__chips li { margin: 0; padding: .45rem .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); font-weight: 600; font-size: .95rem; line-height: 1.3; box-shadow: var(--shadow-rest); }

@@ -1,0 +1,152 @@
+---
+import { Image, getImage } from 'astro:assets';
+import logo from '../assets/site/MapGallery-Logo-RGB-XSmall-op-transparant.png';
+import logoDark from '../assets/site/MapGallery-Logo-op-donker.png';
+import Icon from './Icon.astro';
+import { menus, SITE, isExternal } from '../lib/site';
+
+// The logo already links home, so the "Home" menu item is left out.
+const items = menus.mainMenu.filter((i) => i.href !== '/');
+const current = Astro.url.pathname;
+// Dark mode swaps in the logo with a white wordmark.
+const dark = await getImage({ src: logoDark, width: 150, densities: [1, 2] });
+const isActive = (href?: string | null) => !!href && href === current;
+---
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="site-header__logo" href="/" aria-label={`${SITE.name}, naar de homepage`}>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset={dark.srcSet.attribute} />
+        <Image src={logo} alt="" width={150} densities={[1, 2]} loading="eager" />
+      </picture>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span>Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
+      <ul class="site-nav__list">
+        {items.map((item) =>
+          item.items ? (
+            <li class="has-sub">
+              <button class="site-nav__link sub-toggle" aria-expanded="false">
+                {item.label}<Icon name="chevron" size={16} />
+              </button>
+              <ul class="submenu">
+                {item.items.map((sub) => (
+                  <li class:list={[{ 'submenu__divider': sub.divider }]}>
+                    <a href={sub.href} aria-current={isActive(sub.href) ? 'page' : undefined} rel={isExternal(sub.href) ? 'noopener' : undefined}>
+                      {sub.label}{isExternal(sub.href) && <Icon name="external" size={15} class="ext" />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li><a class="site-nav__link" href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          )
+        )}
+      </ul>
+      <a class="btn site-nav__cta" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  });
+  document.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      closeSubs(); // only one dropdown open at a time
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  const closeSubs = (focus = false) =>
+    document.querySelectorAll<HTMLButtonElement>('.sub-toggle[aria-expanded="true"]').forEach((b) => {
+      b.setAttribute('aria-expanded', 'false');
+      if (focus) b.focus();
+    });
+  document.addEventListener('click', () => closeSubs());
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (nav?.classList.contains('is-open')) {
+      nav.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.focus();
+    }
+    closeSubs(true);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.6) blur(12px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 4.5rem; }
+  .site-header__logo { display: flex; }
+  .site-header__logo img { width: 150px; height: auto; }
+  .site-nav { display: flex; align-items: center; gap: 1.25rem; }
+  .site-nav__list { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+  .site-nav__link {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font: 500 .98rem/1 var(--font); color: var(--ink); text-decoration: none;
+    padding: .65rem .9rem; border-radius: var(--r-sm); background: none; border: 0; cursor: pointer;
+    transition: background-color .15s;
+  }
+  .site-nav__link:hover, .sub-toggle[aria-expanded='true'] { background: var(--soft); }
+  .site-nav__link[aria-current='page'] { background: var(--soft); color: var(--blue); }
+  .sub-toggle :global(svg) { transition: transform .15s; }
+  .sub-toggle[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .has-sub { position: relative; }
+  .submenu {
+    display: none; list-style: none; margin: 0; padding: .4rem;
+    position: absolute; left: 0; top: calc(100% + .4rem); min-width: 15rem;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md);
+    box-shadow: 0 18px 40px -16px rgb(11 47 74 / .25);
+  }
+  .sub-toggle[aria-expanded='true'] + .submenu { display: block; }
+  .submenu a { display: flex; align-items: center; gap: .4rem; padding: .6rem .8rem; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; }
+  .submenu a:hover { background: var(--soft); color: var(--blue); }
+  .submenu :global(.ext) { color: var(--muted); }
+  /* separates the internal pages from the external docs sites */
+  .submenu__divider { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
+  .site-nav__cta { padding: .75em 1.2em; }
+  .nav-toggle { display: none; }
+
+  @media (max-width: 880px) {
+    .nav-toggle {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font: 500 .95rem var(--font); color: var(--ink); background: var(--soft); border: 0;
+      padding: .6rem 1rem; border-radius: var(--r-sm); cursor: pointer;
+    }
+    .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
+      display: block; width: 16px; height: 1.5px; background: currentColor; position: relative; border-radius: 2px;
+    }
+    .nav-toggle__bars::before, .nav-toggle__bars::after { content: ''; position: absolute; left: 0; }
+    .nav-toggle__bars::before { top: -5px; }
+    .nav-toggle__bars::after { top: 5px; }
+    .site-nav {
+      display: none; position: absolute; inset: 100% 0 auto 0;
+      flex-direction: column; align-items: stretch; gap: 1rem;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      padding: .75rem var(--gutter) 1.5rem; max-height: calc(100dvh - 4.5rem); overflow-y: auto;
+    }
+    .site-nav.is-open { display: flex; }
+    .site-nav__list { flex-direction: column; }
+    .site-nav__link { width: 100%; justify-content: space-between; padding: .9rem 1rem; font-size: 1.1rem; }
+    .submenu { position: static; border: 0; box-shadow: none; padding: 0 0 .5rem 1rem; min-width: 0; }
+    .site-nav__cta { justify-content: center; }
+  }
+</style>

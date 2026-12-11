@@ -1,0 +1,198 @@
+{
+  "hero": {
+    "title": "Kaarten voor iedereen",
+    "kicker": "MapGallery, het Nederlandse kaartplatform",
+    "intro": "Breng je locatiedata samen in één kaartviewer, van Excel-bestanden tot landelijke datasets. In 2D én 3D. Iedereen in je organisatie kan ermee werken, ook zonder GIS-kennis.",
+    "checks": [
+      "Gehost in Nederland",
+      "ISO 27001-gecertificeerd",
+      "Geen GIS-kennis nodig"
+    ],
+    "primary": {
+      "label": "Boek een demo",
+      "href": "/contact/"
+    }
+  },
+  "intro": {
+    "title": "Dit is MapGallery",
+    "paragraphs": [
+      "Eén kaartviewer voor de hele organisatie, die je gebruikt zonder GIS-kennis.",
+      "Veel organisaties hebben waardevolle locatiedata, maar dit blijft vaak verborgen in systemen. MapGallery maakt deze data toegankelijk voor iedereen in de organisatie - van beleidsmedewerker tot projectleider."
+    ]
+  },
+  "features": [
+    "/zo-werkt-mapgallery/maak-direct-zichtbaar-in-2d-and-3d/",
+    "/zo-werkt-mapgallery/eenvoudig-beheer/",
+    "/zo-werkt-mapgallery/vind-direct-wat-je-zoekt/",
+    "/zo-werkt-mapgallery/iedereen-kan-ermee-werken/"
+  ],
+  "allData": {
+    "title": "Alle data op één plek",
+    "paragraphs": [
+      "Je hoeft je data niet te verhuizen of je infrastructuur aan te passen. MapGallery koppelt de bronnen die je al hebt: services uit je eigen GIS-server of ArcGIS, gewone REST API's met bijvoorbeeld sensordata, en bestanden die collega's zelf uploaden. Live gegevens komen binnen via WebSockets, MQTT of Kafka.",
+      "Daarna combineer je die bronnen op één kaart. Je legt een kaartlaag uit je GIS-server over actuele meldingen uit een API, of zet een 3D-model naast beleidsdata. Gebruikers vinden alles via één zoekbalk: een adres, een perceel, een kaartlaag of een object uit een dataset.",
+      "Beheerders zien per bron het type, of hij online is, wie er toegang toe heeft en in welke kaartlagen hij wordt gebruikt. Zo zie je meteen welke bron niet werkt, en welke je kunt hergebruiken of opruimen."
+    ],
+    "link": {
+      "label": "Lees meer",
+      "href": "/alle-data-op-een-plek/"
+    },
+    "sources": {
+      "title": "Koppelt met wat je al hebt",
+      "items": [
+        {
+          "icon": "globe",
+          "label": "ArcGIS, GeoServer, QGIS Server en PDOK",
+          "group": "Kaartdiensten"
+        },
+        {
+          "icon": "pulse",
+          "label": "Sensoren en live meldingen",
+          "group": "Live data en API’s"
+        },
+        {
+          "icon": "sheet",
+          "label": "Excel-lijsten, Shapefile en GeoPackage",
+          "group": "Lokale bestanden"
+        },
+        {
+          "icon": "cube",
+          "label": "3D-modellen en kaarttegels",
+          "group": "Kaarttegels"
+        }
+      ],
+      "more": {
+        "label": "Alle {n} standaarden en formaten",
+        "href": "/alle-data-op-een-plek/#standaarden"
+      }
+    }
+  },
+  "sectors": {
+    "title": "Wie MapGallery gebruikt",
+    "paragraphs": [
+      "MapGallery wordt gebruikt door gemeenten, veiligheidsregio's, waterschappen, archieven en bouwbedrijven, in projecten, beheer en besluitvorming.",
+      "De ontwikkeling van MapGallery wordt mede gestuurd door feedback uit de praktijk."
+    ],
+    "items": [
+      {
+        "icon": "building",
+        "name": "Gemeente",
+        "text": "Van vergunningverlening tot gebiedsontwikkeling. Gemeente Haarlem deelt al haar geo-informatie via één platform.",
+        "link": {
+          "href": "/gemeente-haarlem/",
+          "label": "Open data portaal Haarlem"
+        }
+      },
+      {
+        "icon": "road",
+        "name": "Bouw & Infra",
+        "text": "Werkvoorbereiding, uitvoering en oplevering in één systeem. Bekijk hoe de Van 't Hek groep efficiënter werkt.",
+        "link": {
+          "href": "/van-t-hek-groep/",
+          "label": "Van 't Hek groep"
+        }
+      },
+      {
+        "icon": "droplet",
+        "name": "Waterbeheer",
+        "text": "Waterschappen en gemeenten voorspellen hoeveel afvalwater er de komende jaren naar de zuivering komt.",
+        "link": {
+          "href": "/afvalwater-prognoseviewer/",
+          "label": "Afvalwater Prognoseviewer"
+        }
+      },
+      {
+        "icon": "tower",
+        "name": "Erfgoed",
+        "text": "Historische bouwtekeningen interactief toegankelijk. Het Westfries Archief ontsluit geschiedenis op de kaart.",
+        "link": {
+          "href": "/westfries-archief/",
+          "label": "Historische bouwtekeningen"
+        }
+      },
+      {
+        "icon": "bandage",
+        "name": "Zorg",
+        "text": "Gemeenten en provincies zien per buurt waar inwoners zorg en ondersteuning nodig hebben.",
+        "link": {
+          "href": "/woonzorgwijzer-50/",
+          "label": "Bekijk de WoonZorgwijzer"
+        }
+      },
+      {
+        "icon": "firetruck",
+        "name": "Veiligheid",
+        "text": "De veiligheidsregio volgt evenementen, weer- en natuurbrandrisico's op één kaart en deelt die informatie met partners.",
+        "link": {
+          "href": "/veiligheidsregio-drenthe/",
+          "label": "Veiligheidsregio Drenthe"
+        }
+      }
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen over MapGallery",
+    "items": [
+      {
+        "question": "Wat is MapGallery?",
+        "answer": "MapGallery is een Nederlands kaartplatform waarmee organisaties kaarten en geodata bekijken, delen en beheren in 2D en 3D. Het brengt locatiedata uit verschillende bronnen samen in één kaartviewer in de browser, van Excel-bestanden tot landelijke datasets. Data bewerken en analyseren doe je in een GIS-pakket zoals QGIS of ArcGIS; MapGallery maakt die data toegankelijk voor de rest van de organisatie."
+      },
+      {
+        "question": "Voor wie is MapGallery bedoeld?",
+        "answer": "MapGallery wordt onder andere gebruikt door gemeenten, stedenbouwkundigen, onderzoekers en veiligheidsregio's. Klanten zijn onder meer Gemeente Haarlem, Van 't Hek groep, Het Waterschapshuis, Westfries Archief, WoonZorgwijzer, Veiligheidsregio Brabant-Noord, Veiligheidsregio Utrecht, Veiligheidsregio Drenthe, NIPV, Woonzorg Nederland, De Zaansche Molen, BRES en het Planbureau voor de Leefomgeving. De doelgroep varieert van beleidsmedewerkers en projectleiders tot bestuurders en uitvoerders op de bouwplaats."
+      },
+      {
+        "question": "Welke databronnen en formaten ondersteunt MapGallery?",
+        "answer": "MapGallery ondersteunt de volgende protocollen en formaten: WMS, WFS, WMTS, OGC Features, Esri REST, 3D Tiles, vector tiles, TMS, XYZ, WebSockets, MQTT, Kafka, REST API en GeoJSON-feeds. Hierdoor kan MapGallery koppelen met vrijwel elke bestaande GIS-databron of -systeem, waaronder open standaarden zoals WMS/WFS-services, ArcGIS-services via Esri REST en 3D-modellen via 3D Tiles. Lokale bestanden importeer je als CSV, Shapefile (zip), GeoJSON, KML, GeoPackage, GPX of GML. Kaartstijlen importeer en exporteer je als SLD of Mapbox/MapLibre JSON."
+      },
+      {
+        "question": "Kan MapGallery zowel 2D- als 3D-kaarten tonen?",
+        "answer": "Ja. Gebruikers schakelen in MapGallery tussen 2D-kaarten en 3D-modellen binnen dezelfde omgeving. Dit wordt onder meer gebruikt voor gebiedsontwikkeling, infrastructuurprojecten en presentaties aan stakeholders."
+      },
+      {
+        "question": "Hoe werkt de zoekfunctie in MapGallery?",
+        "answer": "MapGallery heeft één centrale zoekbalk die tegelijkertijd meerdere databronnen doorzoekt: adressen, percelen, kaartlagen, metadata en eigen projectgegevens. Gebruikers kunnen zoeken op onder andere BAG-adressen (Basisregistratie Adressen en Gebouwen), NWB (Nationaal Wegen Bestand), DKK (Digitale Kadastrale Kaart), kaartlagen classificaties, ondergrond zoekwoorden of locatie data."
+      },
+      {
+        "question": "Heb je technische GIS-kennis nodig om met MapGallery te werken?",
+        "answer": "Nee. MapGallery is ontworpen om zonder training of technische voorkennis te gebruiken, van bestuurder tot uitvoerder op de bouwplaats. Beheerders kunnen zelf kaartlagen toevoegen, rechten aanpassen en thema's samenstellen via een beheeromgeving zonder technisch jargon."
+      },
+      {
+        "question": "Op welke apparaten en browsers werkt MapGallery?",
+        "answer": "MapGallery werkt op alle belangrijke desktop- en mobiele platforms en in alle browsers die WebGL ondersteunen."
+      },
+      {
+        "question": "Kan ik zelf kaartlagen en stijlen aanpassen?",
+        "answer": "Ja. Beheerders kunnen zelf nieuwe kaartlagen toevoegen (openbare of eigen data), toegangsrechten instellen en collecties samenstellen. MapGallery ondersteunt daarnaast het importeren en exporteren van kaartstijlen in SLD-formaat (GeoServer) en JSON-formaat (Mapbox/MapLibre), zodat stijlen ook in andere applicaties te gebruiken zijn."
+      },
+      {
+        "question": "Ondersteunt MapGallery realtime data?",
+        "answer": "Ja. MapGallery kan realtime geodata tonen die continu wordt bijgewerkt, zoals bijvoorbeeld verkeersinformatie, energiestoringen of de treinen op de kaart. Dit kan via polling, WebSockets, MQTT of Kafka."
+      },
+      {
+        "question": "Wat zijn \"collecties\" in MapGallery?",
+        "answer": "Een collectie is een verzameling van één of meer kaartlagen die samen een thematische kaart vormen, gericht op een specifiek onderwerp. Collecties maken het voor gebruikers eenvoudiger om snel de juiste kaartlagen en visualisaties te vinden. Beheerders kunnen eigen collecties samenstellen en toegang daartoe beheren."
+      },
+      {
+        "question": "Hoe verhoudt MapGallery zich tot traditionele GIS-software zoals ArcGIS of QGIS?",
+        "answer": "In ArcGIS of QGIS maken en bewerken GIS-specialisten geodata. In MapGallery bekijkt, zoekt en deelt iedereen in de organisatie die data in de browser. De twee vullen elkaar aan: ArcGIS- en QGIS-services koppel je direct via WMS, WFS of Esri REST."
+      },
+      {
+        "question": "Is MapGallery beveiligd / gecertificeerd?",
+        "answer": "Ja, MapGallery is ISO 27001 gecertificeerd."
+      },
+      {
+        "question": "Waar wordt onze data opgeslagen?",
+        "answer": "Alle data en de applicatie zelf worden gehost in Nederlandse datacenters van TransIP. Er gaat geen data naar partijen buiten de EU."
+      },
+      {
+        "question": "Waar is MapGallery gevestigd en hoe neem ik contact op?",
+        "answer": "MapGallery is gevestigd aan de Verlengde Lageweg 19, 1628 PM Hoorn, Nederland. Een demo kan worden geboekt via de website; documentatie is te vinden op docs.mapgallery.eu."
+      },
+      {
+        "question": "Wat kost MapGallery?",
+        "answer": "MapGallery hanteert een vaste prijs per organisatie, onafhankelijk van het aantal gebruikers, je betaalt dus niet per extra collega die inlogt. Prijzen beginnen bij €5.000 per jaar voor kleinere organisaties met een beperkt aantal databronnen. Voor grotere organisaties, zoals gemeenten en veiligheidsregio's met meerdere databronnen, koppelingen en kaartlagen, loopt de prijs op naar gelang de omvang en complexiteit van de omgeving. Neem contact op voor een offerte op maat."
+      }
+    ]
+  }
+}

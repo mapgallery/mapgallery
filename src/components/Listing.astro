@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import { pageTitle, type Post } from '../lib/site';
+interface Props { title: string; titlePrefix?: string; intro?: string; posts: Post[]; showTag?: boolean }
+const { title, titlePrefix = '', intro, posts, showTag = true } = Astro.props;
+---
+<Base title={pageTitle(`${titlePrefix}${title}`)} robots="noindex, follow">
+  <section class="wrap listing">
+    <header class="listing__head">
+      <h1>{title}</h1>
+      {intro && <p>{intro}</p>}
+    </header>
+    <div class="card-grid">
+      {posts.map((p) => <PostCard post={p} showTag={showTag} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .listing { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--space); }
+  .listing__head { max-width: var(--measure); margin-bottom: 3rem; }
+  .listing__head p { font-size: 1.25rem; color: var(--muted); }
+</style>

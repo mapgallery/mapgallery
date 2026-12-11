@@ -1,0 +1,12 @@
+---
+import Listing from '../../components/Listing.astro';
+import { getPosts, authors } from '../../lib/site';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return authors
+    .map((a) => ({ params: { author: a.slug }, props: { author: a, posts: posts.filter((p) => p.data.author === a.slug) } }))
+    .filter((p) => p.props.posts.length > 0);
+}
+const { author, posts } = Astro.props;
+---
+<Listing title={author.name} titlePrefix="Auteur: " posts={posts} />

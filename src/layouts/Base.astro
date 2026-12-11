@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/funnel-sans/wght.css';
+import font from '@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Seo, { type Props as SeoProps } from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, ORG_ID, absUrl } from '../lib/site';
+
+type Props = Partial<SeoProps> & { jsonLd?: object[] };
+const { title = SITE.title, jsonLd = [], ...seo } = Astro.props;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: absUrl('/'),
+  logo: absUrl(SITE.logo),
+  description: `${SITE.title}.`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${SITE.address.street}, ${SITE.address.room}`,
+    postalCode: SITE.address.postalCode,
+    addressLocality: SITE.address.locality,
+    addressCountry: SITE.address.country,
+  },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: absUrl('/contact/'), availableLanguage: ['nl', 'en'] },
+  sameAs: SITE.sameAs,
+};
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/media/website/favicon.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/feed.xml" />
+    <link rel="alternate" type="application/feed+json" title={SITE.title} href="/feed.json" />
+    <Seo title={title} {...seo} />
+    <slot name="head" />
+    <script is:inline defer data-domain="mapgallery.eu" src="https://plausible.io/js/plausible.js"></script>
+    {[organization, ...jsonLd].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Naar de inhoud</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

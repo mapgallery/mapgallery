@@ -1,0 +1,11 @@
+---
+import Listing from '../../components/Listing.astro';
+import { getPosts, postsByTag, tagsWithPosts } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return tagsWithPosts(posts).map((tag) => ({ params: { tag: tag.slug }, props: { tag, posts: postsByTag(posts, tag.slug) } }));
+}
+const { tag, posts } = Astro.props;
+---
+<Listing title={tag.name} titlePrefix="Tag: " intro={tag.description} posts={posts} showTag={false} />

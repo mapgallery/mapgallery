@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageTitle } from '../lib/site';
+---
+<Base title={pageTitle('Pagina niet gevonden')} robots="noindex, follow" canonical={false}>
+  <section class="wrap simple-page">
+    <p class="code">Foutcode 404</p>
+    <h1>Deze pagina staat niet op de kaart</h1>
+    <p>Het adres klopt niet of de pagina is verplaatst. Ga terug naar de homepage of bekijk wat klanten met MapGallery doen.</p>
+    <div class="actions">
+      <a class="btn" href="/">Naar de homepage</a>
+      <a class="btn btn--outlined" href="/tags/klantverhalen/">Klantverhalen</a>
+    </div>
+  </section>
+  <script is:inline>
+    // The Plausible script is deferred, so queue the event until it loads.
+    window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+    window.plausible('404', { props: { path: document.location.pathname } });
+  </script>
+</Base>
+
+<style>
+  .code { color: var(--muted); }
+  .actions { margin-top: 2rem; }
+</style>

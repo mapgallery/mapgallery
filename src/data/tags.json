@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "klantverhalen",
+    "name": "Klantverhalen",
+    "description": "Hoe gemeenten, veiligheidsregio’s, waterschappen en bedrijven MapGallery gebruiken."
+  },
+  {
+    "slug": "nieuws",
+    "name": "Nieuws",
+    "description": "Projecten en nieuws rond MapGallery."
+  },
+  {
+    "slug": "vacature",
+    "name": "Vacature",
+    "description": ""
+  }
+]

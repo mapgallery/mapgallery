@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, postsByTag, pageTitle, tagsWithPosts } from '../../lib/site';
+const posts = await getPosts();
+const list = tagsWithPosts(posts).map((t) => ({ ...t, count: postsByTag(posts, t.slug).length }));
+---
+<Base title={pageTitle('Alle onderwerpen')} robots="noindex, follow">
+  <section class="wrap simple-page">
+    <h1>Onderwerpen</h1>
+    <ul class="topics">
+      {list.map((t) => <li><a href={`/tags/${t.slug}/`}>{t.name}</a> <span>{t.count}</span></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .topics { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .topics li { background: var(--soft); border-radius: var(--r-sm); padding: .5rem 1.1rem; font-size: 1.1rem; }
+  .topics span { color: var(--muted); margin-left: .3rem; }
+</style>

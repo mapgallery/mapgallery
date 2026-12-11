@@ -1,0 +1,334 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cover from '../components/Cover.astro';
+import LogoBadge from '../components/LogoBadge.astro';
+import home from '../data/home.json';
+import { protocols } from '../lib/protocols';
+import { renderFaq, faqLd } from '../lib/faq';
+import { tint } from '../lib/icons';
+import clients from '../data/clients.json';
+import { SITE, summary, cardImageSizes } from '../lib/site';
+import teamPhoto from '../assets/site/foto_voor_iedereen.jpg';
+
+const entries = [...(await getCollection('pages')), ...(await getCollection('posts'))];
+const byPath = new Map(entries.map((e) => [e.data.path, e]));
+// Paths in home.json and clients.json are written by hand: fail the build if one points nowhere.
+const resolve = (path: string) => {
+  const entry = byPath.get(path);
+  if (!entry) throw new Error(`Homepage links to a missing page: ${path}`);
+  return entry;
+};
+const features = home.features.map(resolve);
+// Each sector card shows its customer story's photo with the client logo pinned on it.
+const sectors = home.sectors.items.map((s) => {
+  const story = resolve(s.link.href);
+  if (story.collection !== 'posts' || !story.data.photo) throw new Error(`Sector story needs a photo: ${s.link.href}`);
+  return { ...s, story: story.data, photo: story.data.photo };
+});
+clients.forEach((l) => l.href && resolve(l.href));
+
+// The FAQ answer on formats is written out by hand: fail the build if it drops one the panel shows.
+const formatsAnswer = home.faq.items.find((f) => f.question.includes('formaten'))?.answer.toLowerCase() ?? '';
+const allFormats = protocols.flatMap((g) => g.items);
+const faq = renderFaq(home.faq.items, '{name=faq open}');
+// Whole-word match, so "WMS/WFS-services" elsewhere in the answer doesn't count as listing WFS.
+const named = (p: string) => new RegExp(`(^|[\\s,(])${p.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=[\\s,.)]|$)`).test(formatsAnswer);
+const unlisted = allFormats.filter((p) => !named(p));
+if (unlisted.length) throw new Error(`FAQ "formaten" answer is missing: ${unlisted.join(', ')}`);
+// "Koppelt met wat je al hebt": each source row names its protocol group and lists that group's formats.
+const sources = home.allData.sources.items.map((s) => {
+  const group = protocols.find((g) => g.label === s.group);
+  if (!group) throw new Error(`home.json source "${s.label}" names an unknown protocol group: ${s.group}`);
+  return { ...s, detail: group.items.join(', ') };
+});
+resolve(home.allData.sources.more.href.replace(/#.*$/, ''));
+
+---
+<Base jsonLd={[faqLd(faq.faq)].filter((d) => !!d)}>
+  <link slot="head" rel="preload" as="image" href="/media/home/mapgallery-hero-zoeken-poster.webp" fetchpriority="high" />
+  <section class="hero">
+    <div class="hero__inner wrap">
+      <div class="hero__text">
+        <p class="hero__kicker">{home.hero.kicker}</p>
+        <h1>{home.hero.title}</h1>
+        <p class="hero__intro">{home.hero.intro}</p>
+        <div class="actions">
+          <a class="btn btn--light" href={home.hero.primary.href}>{home.hero.primary.label}</a>
+          <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+        <ul class="checks hero__checks">
+          {home.hero.checks.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+
+      <!-- Hero video (public/media/home/): 20 s, its last frame runs into the first, so `loop` has no visible jump.
+           The 720 file is for phones; the poster (first frame) is preloaded as the LCP image. -->
+      <div class="stage">
+        <video class="stage__video" muted loop playsinline preload="metadata" width="1280" height="770"
+          poster="/media/home/mapgallery-hero-zoeken-poster.webp" data-hero-video
+          aria-label="In MapGallery zoeken naar de 3D-mesh van Deventer, de laag toevoegen en over de binnenstad vliegen">
+          <source src="/media/home/mapgallery-hero-zoeken-720.mp4" type="video/mp4" media="(max-width: 768px)" />
+          <source src="/media/home/mapgallery-hero-zoeken-1280.mp4" type="video/mp4" />
+        </video>
+        <span class="stage__label" aria-hidden="true">3D-mesh Deventer · Kavel10</span>
+        <button class="stage__toggle" type="button" data-hero-toggle aria-label="Video pauzeren" hidden>
+          <svg class="stage__pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="stage__play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 id="clients-title" class="clients__title">Vertrouwd door organisaties zoals</h2>
+      <ul class="clients__logos">
+        {clients.map((l) => {
+          const img = <img src={l.src} alt={l.alt} width="300" height="100" loading="lazy" />;
+          return <li class="logo-plate">{l.href ? <a href={l.href} aria-label={`Klantverhaal: ${l.alt}`}>{img}</a> : img}</li>;
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="split split--intro">
+      <h2>{home.intro.title}</h2>
+      <div>
+        <p class="lead">{home.intro.paragraphs[0]}</p>
+        {home.intro.paragraphs.slice(1).map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+
+    <ul class="tiles">
+      {features.map((f) => (
+        <li class="tile stretched">
+          <Cover data={f.data} alt="" widths={[480, 720, 960]} sizes="(min-width: 1240px) 592px, (min-width: 760px) 48vw, 100vw" />
+          <div class="tile__body">
+            <h3><a href={f.data.path}>{f.data.title}</a></h3>
+            <p>{summary(f)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap ruled">
+    <div class="section split split--data">
+      <div>
+        <h2>{home.allData.title}</h2>
+        {home.allData.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="more"><a class="btn btn--outlined" href={home.allData.link.href}>{home.allData.link.label}</a></p>
+      </div>
+      <div class="panel sources">
+        <h3 class="sources__title">{home.allData.sources.title}</h3>
+        <ul class="sources__list">
+          {sources.map((s, i) => (
+            <li class="sources__item">
+              <span class="icon-chip" style={tint(i)}><Icon name={s.icon} size={18} /></span>
+              <span><span class="sources__label">{s.label}</span><span class="sources__detail">{s.detail}</span></span>
+            </li>
+          ))}
+        </ul>
+        <p class="sources__more"><a href={home.allData.sources.more.href}>{home.allData.sources.more.label.replace('{n}', String(allFormats.length))}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap ruled">
+    <div class="section">
+      <div class="split split--intro">
+        <h2>{home.sectors.title}</h2>
+        <div>{home.sectors.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+
+      <ul class="card-grid sectors">
+        {sectors.map((s, i) => (
+          <li class="card sector stretched">
+            <div class="card__media">
+              <Image src={s.photo} alt="" widths={[400, 800, 1200]} sizes={cardImageSizes} />
+              {s.story.logoCover && <LogoBadge data={s.story} />}
+            </div>
+            <div class="card__body">
+              <p class="icon-label"><span class="icon-chip" style={tint(i)}><Icon name={s.icon} size={18} /></span>{s.name}</p>
+              <h3><a href={s.link.href}>{s.link.label}</a></h3>
+              <p class="sector__text">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap ruled">
+    <div class="section split faq-block">
+      <div class="faq-block__head">
+        <h2>{home.faq.title}</h2>
+        <p>Staat je vraag er niet bij? Mail naar <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </div>
+      <Fragment set:html={faq.html} />
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__inner">
+      <div class="cta__text">
+        <h2>Zien hoe het werkt met jullie eigen data?</h2>
+        <p>Boek een demo van 20 minuten. Als je wilt, gebruiken we daarin jullie eigen data.</p>
+        <a class="btn" href="/contact/">Boek een demo</a>
+      </div>
+      <figure class="cta__figure">
+        <Image class="cta__photo" src={teamPhoto} alt="Hulpdiensten bekijken samen een live kaart van SAIL Amsterdam 2025 in MapGallery" widths={[560, 900, 1200]} sizes="(min-width: 1240px) 580px, (min-width: 900px) 48vw, 100vw" />
+        <figcaption>Handhaving, brandweer en politie volgen <a href="/sail-amsterdam/">SAIL Amsterdam 2025</a> live in MapGallery</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Play the hero video unless the visitor prefers reduced motion; the button pauses and resumes it.
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+  if (video && toggle) {
+    const set = (play: boolean) => {
+      if (play) video.play().catch(() => set(false)); else video.pause();
+      toggle.dataset.playing = String(play);
+      toggle.setAttribute('aria-label', play ? 'Video pauzeren' : 'Video afspelen');
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => set(video.paused));
+    set(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+</script>
+
+<style>
+  /* ---- hero: navy, with the product bleeding off the right edge ---- */
+  .hero { position: relative; background: var(--navy); color: #c9d9e8; overflow-x: clip; isolation: isolate; }
+  /* faint graticule */
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px) 0 0 / 88px 88px,
+      linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px) 0 0 / 88px 88px;
+    mask-image: radial-gradient(ellipse 70% 90% at 20% 40%, #000 20%, transparent 75%);
+  }
+  .hero__inner { display: grid; gap: 3rem; padding-block: clamp(3rem, 7vw, 5.5rem); align-items: center; }
+  .hero__kicker { font-weight: 500; color: var(--sky); margin-bottom: 1.25rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 4.6vw, 3.6rem); margin-bottom: 1.5rem; }
+  .hero__intro { font-size: 1.2rem; line-height: 1.55; max-width: 34ch; margin-bottom: 2rem; }
+  .hero__checks { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .14); gap: .6rem; color: #fff; font-size: 1rem; font-weight: 500; }
+
+  /* The video as a product screenshot: whole frame visible, inside the content width. */
+  .stage {
+    position: relative; overflow: hidden; border-radius: var(--r-lg);
+    border: 1px solid rgb(255 255 255 / .14); box-shadow: var(--shadow-float);
+  }
+  .stage__video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 770; background: var(--navy); }
+  /* Bottom left, clear of the viewer's zoom controls along the video's left edge */
+  .stage__label {
+    position: absolute; left: 3.75rem; bottom: 1rem; pointer-events: none;
+    padding: .3rem .7rem; border-radius: 999px; font-size: .8125rem; font-weight: 500; line-height: 1.3;
+    color: #fff; background: rgb(0 0 0 / .55); backdrop-filter: blur(4px);
+  }
+  @media (max-width: 600px) { .stage__label { display: none; } }
+  .stage__toggle {
+    position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center;
+    width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; cursor: pointer;
+    color: #fff; background: color-mix(in srgb, var(--navy) 75%, transparent); backdrop-filter: blur(4px);
+  }
+  .stage__toggle:hover { background: var(--navy); }
+  .stage__toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .stage__toggle[data-playing='true'] .stage__play, .stage__toggle:not([data-playing='true']) .stage__pause { display: none; }
+
+  @media (min-width: 960px) {
+    .hero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; padding-bottom: clamp(4.5rem, 7vw, 6rem); }
+  }
+  @media (min-width: 1200px) {
+    /* Larger video: a narrower text column, and grow into the page margin while keeping a gutter,
+       so the whole frame stays visible */
+    .hero__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; }
+    .stage { margin-right: calc(-1 * clamp(0px, var(--bleed) - var(--gutter), 8rem)); }
+  }
+
+  /* ---- clients ---- */
+  .clients { background: var(--soft); border-block: 1px solid var(--line); padding-block: 2.5rem 2.75rem; text-align: center; }
+  .clients__title { font-size: .95rem; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: 1.75rem; }
+  .clients__logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 3rem; }
+  .clients__logos li { flex: 0 0 clamp(92px, 9vw, 112px); }
+  .clients__logos img { width: 100%; filter: grayscale(1); mix-blend-mode: multiply; transition: filter .2s; }
+  .clients__logos a { display: block; }
+  .clients__logos a:is(:hover, :focus-visible) img { filter: none; }
+  @media (prefers-color-scheme: dark) { .clients__logos img { mix-blend-mode: normal; } }
+
+  /* ---- shared ---- */
+  .ruled > .section { border-top: 1px solid var(--line); }
+  .split { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 900px) {
+    .split--intro { grid-template-columns: 5fr 7fr; align-items: start; }
+    .split--data { grid-template-columns: 6fr 5fr; align-items: start; }
+  }
+  .split--intro { margin-bottom: 3.5rem; }
+  /* One column: cap the line length. Two columns: fill the column so its edge lines up with the cards. */
+  @media (max-width: 899px) { .split--intro > div { max-width: 60ch; } }
+  .more { margin-top: 2rem; }
+
+  /* ---- feature tiles: photo with the text on it ---- */
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tile { overflow: hidden; border-radius: var(--r-lg); background: var(--navy); aspect-ratio: 4 / 3; }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .tile:hover :global(img) { transform: scale(1.03); }
+  .tile__body {
+    position: absolute; inset: auto 0 0; padding: 4rem 1.75rem 1.6rem;
+    background: linear-gradient(transparent, rgb(6 24 38 / .82) 45%);
+    color: #d8e4ef;
+  }
+  .tile .tile__body h3 { font-size: 1.4rem; margin-bottom: .35rem; }
+  .tile h3 a, .tile:hover h3 a { color: #fff; }
+  .tile:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+  .tile__body p { margin: 0; font-size: .97rem; line-height: 1.5; max-width: 52ch; }
+
+  /* ---- sources: what you can connect, in words people recognise; the full list is on /alle-data-op-een-plek/ ---- */
+  .sources { padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .sources__title { font-size: 1.15rem; letter-spacing: -.01em; margin-bottom: 1.25rem; }
+  .sources__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .sources__item {
+    display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md);
+  }
+  .sources__label { display: block; color: var(--ink); font-weight: 600; line-height: 1.35; }
+  .sources__detail { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: .15rem; }
+  .sources__more { margin: 1.25rem 0 0; font-weight: 600; }
+
+  /* ---- sectors: one card per sector, each opening its customer story ---- */
+  .sectors { list-style: none; margin: 0; padding: 0; }
+  .sector h3 { font-size: 1.25rem; letter-spacing: -.02em; margin: 0 0 .45rem; }
+  .sector__text { font-size: .97rem; color: var(--muted); margin: 0; }
+
+  /* ---- faq ---- */
+  .faq-block { align-items: start; }
+  @media (min-width: 960px) {
+    .faq-block { grid-template-columns: 4fr 7fr; }
+    .faq-block__head { position: sticky; top: 7rem; }
+  }
+
+  /* ---- closing band ---- */
+  .cta { background: var(--soft); border-top: 1px solid var(--line); color: var(--muted); padding-block: clamp(3rem, 7vw, 5.5rem); }
+  /* phone: photo first, so it leads into the section; desktop: text left, framed photo right */
+  .cta__inner { display: grid; gap: 2rem; }
+  .cta__figure { order: -1; margin: 0; }
+  @media (min-width: 900px) {
+    .cta__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+    .cta__figure { order: 0; }
+  }
+  .cta h2 { color: var(--ink); font-size: clamp(2.2rem, 4vw, 3.2rem); max-width: 16ch; margin-bottom: .75rem; }
+  .cta p { font-size: 1.2rem; margin-bottom: 2rem; }
+  .cta :global(.cta__photo) {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%;
+    border-radius: var(--r-lg); outline: 1px solid var(--line); outline-offset: -1px; box-shadow: var(--shadow-float);
+  }
+  .cta figcaption { margin-top: .9rem; font-size: .9rem; color: var(--muted); }
+</style>

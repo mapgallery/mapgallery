@@ -1,0 +1,46 @@
+[
+  {
+    "label": "Kaartdiensten",
+    "icon": "layers",
+    "items": [
+      "WMS",
+      "WFS",
+      "WMTS",
+      "OGC Features",
+      "Esri REST"
+    ]
+  },
+  {
+    "label": "Kaarttegels",
+    "icon": "tiles",
+    "items": [
+      "3D Tiles",
+      "Vector tiles",
+      "TMS",
+      "XYZ"
+    ]
+  },
+  {
+    "label": "Live data en API’s",
+    "icon": "pulse",
+    "items": [
+      "WebSockets",
+      "MQTT",
+      "Kafka",
+      "REST API"
+    ]
+  },
+  {
+    "label": "Lokale bestanden",
+    "icon": "upload",
+    "items": [
+      "CSV",
+      "Shapefile (zip)",
+      "GeoJSON",
+      "KML",
+      "GeoPackage",
+      "GPX",
+      "GML"
+    ]
+  }
+]

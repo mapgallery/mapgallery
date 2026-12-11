@@ -1,0 +1,9 @@
+---
+// A customer story's client logo, pinned as a white badge on its photo (see `.card__logo`).
+// Its alt text is the client's name (`coverAlt`).
+import Cover from './Cover.astro';
+import type { Post } from '../lib/site';
+interface Props { data: Post['data']; sizes?: string }
+const { data, sizes = '360px' } = Astro.props;
+---
+{(data.cover || data.coverAnimated) && <span class="card__logo logo-panel"><Cover data={data} alt={data.coverAlt} widths={[400, 800]} sizes={sizes} /></span>}
