@@ -67,7 +67,7 @@ Settings this relies on:
 
 - **Settings → Pages → Source** is **GitHub Actions**, not "Deploy from a branch".
 - `public/CNAME` holds the custom domain (`mapgallery.eu`). Don't remove it.
-- `indexnow.yml` pings IndexNow daily with `/sitemap.xml`, using the `INDEXNOW_KEY` repository secret. The matching key file is `public/f763444c34ae41cb8706f7cb1c53ec67.txt`.
+- `indexnow.yml` runs after every successful deploy. It reads `/sitemap.xml` and sends the URLs whose `lastmod` is less than 3 days old to IndexNow (Bing, Yandex, Seznam, Naver), using the `INDEXNOW_KEY` repository secret. The matching key file is `public/f763444c34ae41cb8706f7cb1c53ec67.txt`. Google has no such push: it rereads the sitemap and goes by `lastmod`. So when you change a page's text, set `updated` in its frontmatter (for the homepage: `updated` in `src/data/home.json`).
 
 Rolling back: the last Publii version of the site is tagged `publii-final`. To return to it, run `git push --force origin publii-final:main` and set the Pages source back to **Deploy from a branch** (`main`, `/`). To undo a single change instead, use `git revert <commit>` and push.
 

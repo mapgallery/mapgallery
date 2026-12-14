@@ -1,14 +1,16 @@
 name: 'index-now'
 on:
-  schedule:
-    # Set the schedule time
-    - cron: '0 2 * * *'
+  # Submit changed URLs (by sitemap lastmod) right after each deploy
+  workflow_run:
+    workflows: ['Deploy to GitHub Pages']
+    types: [completed]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 jobs:
   check-and-submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: indexnow-action
@@ -16,3 +18,7 @@ jobs:
         with:
           sitemap-location: 'https://mapgallery.eu/sitemap.xml'
           key: ${{ secrets.INDEXNOW_KEY }}
+          endpoint: 'api.indexnow.org'
+          since: 3
+          since-unit: 'day'
+          failure-strategy: 'error'
