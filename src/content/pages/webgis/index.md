@@ -1,7 +1,7 @@
 ---
 title: "WebGIS"
 date: "2026-12-01T22:30:39.035Z"
-updated: "2026-12-02T09:11:40.489Z"
+updated: "2026-12-14T12:00:00.000Z"
 excerpt: "Een webGIS is een geografisch informatiesysteem dat in de browser werkt. Je bekijkt, doorzoekt en deelt kaarten en geodata via een website, zonder software te installeren. Daardoor kunnen ook collega's zonder GIS-kennis met geodata werken."
 children: ["/webgis/overstappen/"]
 ---
@@ -68,7 +68,7 @@ De belangrijkste vragen gaan over prijs (per gebruiker of per organisatie), gebr
 
 ## MapGallery als webGIS
 
-MapGallery is een webGIS voor de hele organisatie. Het koppelt je bestaande geoservices en tekent de kaart in de browser. Collega's gebruiken het zonder training. Lees meer over [de kaartviewer van MapGallery](/kaartviewer/).
+MapGallery is een webGIS voor de hele organisatie. Het koppelt jouw bestaande geoservices en tekent de kaart in de browser. Collega's gebruiken het zonder training. Lees meer over [de kaartviewer van MapGallery](/kaartviewer/).
 
 ## Veelgestelde vragen
 

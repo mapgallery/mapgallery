@@ -2,11 +2,11 @@
 title: "Kaartviewer"
 date: "2026-12-01T22:30:57.744Z"
 updated: "2026-12-14T12:00:00.000Z"
-excerpt: "MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijken en delen geodata in de browser, in 2D en 3D, ook zonder GIS-kennis. Je bestaande geoservices koppel je direct, en je betaalt een vast bedrag per organisatie."
+excerpt: "MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijken en delen geodata in de browser, in 2D en 3D, ook zonder GIS-kennis. Jouw bestaande geoservices koppel je direct, en je betaalt een vast bedrag per organisatie."
 children: ["/kaartviewer/alternatieven-kaartviewer/", "/kaartviewer/kaartviewer-keuzehulp/"]
 ---
 
-MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijken en delen geodata in de browser, in 2D en 3D, ook zonder GIS-kennis. Je bestaande geoservices koppel je direct, en je betaalt een vast bedrag per organisatie.
+MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijken en delen geodata in de browser, in 2D en 3D, ook zonder GIS-kennis. Jouw bestaande geoservices koppel je direct, en je betaalt een vast bedrag per organisatie.
 
 ## Wat is een kaartviewer?
 
@@ -59,7 +59,7 @@ Elke kaart heeft een eigen link. Via de API sluit je kaartlagen in op je website
 
 </div>
 
-## Koppelen met je bestaande data
+## Koppelen met jouw bestaande data
 
 MapGallery koppelt geoservices via WMS, WFS, WMTS, TMS en Esri REST, en leest GeoJSON en 3D Tiles. De data blijft bij de bron. Stijlen importeer en exporteer je als SLD of Mapbox/MapLibre JSON, zodat je de opmaak uit GeoServer of QGIS kunt meenemen.
 
@@ -88,7 +88,7 @@ Nee. De kaartviewer werkt in de browser, op desktop en mobiel. Gebruikers openen
 
 ### Hoe snel kan ik live zijn?
 
-Staat je data al in een geoservice, dan ben je binnen 4 weken live. MapGallery helpt bij de inrichting.
+Staat jouw data al in een geoservice, dan ben je binnen 4 weken live. MapGallery helpt bij de inrichting.
 
 ### Kunnen inwoners de kaarten ook bekijken?
 
@@ -104,7 +104,7 @@ MapGallery werkt volgens de principes van Common Ground. Kaartlagen worden opgeh
 
 ### Kan ik eerst een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met je eigen data. Een proefperiode of pilot is ook mogelijk.
+Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
 :::
 
 <a href="/contact/" class="btn">Plan een demo</a> <a href="/kaartviewer/kaartviewer-keuzehulp/" class="btn btn--outlined">Kaartviewer kiezen</a>

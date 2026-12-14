@@ -45,7 +45,7 @@ Gebaseerd op de websites van de leveranciers, december 2026. Een streepje beteke
 -   MapGallery werkt volgens de principes van Common Ground: kaartlagen komen via open standaarden als WMS, WFS en OGC API's rechtstreeks uit de bron, zonder kopieën.
 -   Een vaste prijs per organisatie, vanaf €5.000 per jaar, ongeacht het aantal gebruikers. De prijs staat op onze site.
 -   2D-kaarten en 3D-modellen in dezelfde viewer.
--   Je browser tekent de kaart zelf. Daardoor pas je als gebruiker zelf kleuren en stijlen aan, filter en selecteer je objecten direct op de kaart, en blijft de kaart scherp op een 4K-scherm.
+-   De browser tekent de kaart zelf. Daardoor pas je als gebruiker zelf kleuren en stijlen aan, filter en selecteer je objecten direct op de kaart, en blijft de kaart scherp op een 4K-scherm.
 -   Live data in 2D en 3D, zoals verkeer, storingen of treinposities, via WebSockets, MQTT, Kafka of polling.
 -   Straatbeelden en luchtfoto's naast de kaart: Google Street View, Cyclomedia StreetSmart, en de panorama's en birdviews van Kavel10.
 -   Gebruikers en beheerders voegen zelf datasets toe aan het platform door ze te uploaden.
@@ -104,7 +104,7 @@ GeoWeb past beter als je kant-en-klare koppelingen met SAP of SharePoint wilt, o
 
 GeoApps van MapGear is een platform voor kaartviewers, verhalende websites, dashboards en participatie-apps. MapGear levert daarnaast PraatMee voor inwonersparticipatie en een digitale kaarttafel (TouchTable).
 
-MapGallery is een alternatief voor GeoApps als je een interne viewer zoekt die de hele organisatie zonder GIS-kennis kan gebruiken, van een Nederlandse leverancier en gehost in Nederland. MapGallery werkt volgens de principes van Common Ground. Je betaalt een vaste prijs per organisatie, ongeacht het aantal gebruikers, en krijgt 3D, live data en één zoekbalk voor al je data.
+MapGallery is een alternatief voor GeoApps als je een interne viewer zoekt die de hele organisatie zonder GIS-kennis kan gebruiken, van een Nederlandse leverancier en gehost in Nederland. MapGallery werkt volgens de principes van Common Ground. Je betaalt een vaste prijs per organisatie, ongeacht het aantal gebruikers, en krijgt 3D, live data en één zoekbalk voor al jouw data.
 
 GeoApps past beter als participatie van inwoners of verhalende kaartwebsites voorop staan.
 
@@ -141,7 +141,7 @@ GeoSquare bundelt OneMap en KaartViewer Suite in Spaqo. Moet je daardoor toch mi
 
 ### Welke alternatieven zijn er voor ArcGIS Online?
 
-Voor het bekijken en delen van kaarten is MapGallery een alternatief voor ArcGIS Online: een Nederlandse leverancier, gehost in Nederland, met een vaste prijs per organisatie in plaats van per gebruiker, en te gebruiken zonder GIS-kennis. Je ArcGIS-services koppel je direct. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10 en Tailormap van B3Partners. Voor analyses en het bewerken van data heb je daarnaast een GIS-pakket nodig, zoals ArcGIS of QGIS.
+Voor het bekijken en delen van kaarten is MapGallery een alternatief voor ArcGIS Online: een Nederlandse leverancier, gehost in Nederland, met een vaste prijs per organisatie in plaats van per gebruiker, en te gebruiken zonder GIS-kennis. Jouw ArcGIS-services koppel je direct. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10 en Tailormap van B3Partners. Voor analyses en het bewerken van data heb je daarnaast een GIS-pakket nodig, zoals ArcGIS of QGIS.
 
 ### Welke alternatieven zijn er voor GeoWeb?
 
@@ -189,7 +189,7 @@ Ja. Services via WMS, WFS, WMTS, TMS of Esri REST koppel je direct. Stijlen in S
 
 ### Kan ik een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met je eigen data.
+Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met jouw eigen data.
 
 ### Is MapGallery toegankelijk?
 
@@ -197,7 +197,7 @@ Ja. MapGallery voldoet aan WCAG 2.2 AA.
 
 ### Kan ik als gebruiker zelf de kaartstijl aanpassen?
 
-Ja. In MapGallery tekent je browser de kaart zelf, in plaats van kant-en-klare afbeeldingen van een server te laden. Daardoor pas je kleuren en stijlen van een kaartlaag zelf aan, filter en selecteer je objecten direct op de kaart, en blijft de kaart scherp op een 4K-scherm.
+Ja. In MapGallery tekent de browser de kaart zelf, in plaats van kant-en-klare afbeeldingen van een server te laden. Daardoor pas je kleuren en stijlen van een kaartlaag zelf aan, filter en selecteer je objecten direct op de kaart, en blijft de kaart scherp op een 4K-scherm.
 
 ### Kan ik per gebruikersgroep bepalen welke gegevens zichtbaar zijn?
 

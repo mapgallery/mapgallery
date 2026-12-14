@@ -3,7 +3,7 @@
   "hero": {
     "title": "Kaarten voor iedereen",
     "kicker": "MapGallery, het Nederlandse kaartplatform",
-    "intro": "Breng je locatiedata samen in één kaartviewer, van Excel-bestanden tot landelijke datasets. In 2D én 3D. Iedereen in je organisatie kan ermee werken, ook zonder GIS-kennis.",
+    "intro": "Breng jouw locatiedata samen in één kaartviewer, van Excel-bestanden tot landelijke datasets. In 2D én 3D. Iedereen in jouw organisatie kan ermee werken, ook zonder GIS-kennis.",
     "checks": [
       "Gehost in Nederland",
       "ISO 27001-gecertificeerd",
@@ -31,7 +31,7 @@
   "allData": {
     "title": "Alle data op één plek",
     "paragraphs": [
-      "Je hoeft je data niet te verhuizen of je infrastructuur aan te passen. MapGallery koppelt de bronnen die je al hebt: services uit je eigen GIS-server of ArcGIS, gewone REST API's met bijvoorbeeld sensordata, en bestanden die collega's zelf uploaden. Live gegevens komen binnen via WebSockets, MQTT of Kafka.",
+      "Jouw data blijft waar die staat, en aan je infrastructuur hoef je niets te veranderen. MapGallery koppelt de bronnen die je al hebt: services uit je eigen GIS-server of ArcGIS, gewone REST API's met bijvoorbeeld sensordata, en bestanden die collega's zelf uploaden. Live gegevens komen binnen via WebSockets, MQTT of Kafka.",
       "Daarna combineer je die bronnen op één kaart. Je legt een kaartlaag uit je GIS-server over actuele meldingen uit een API, of zet een 3D-model naast beleidsdata. Gebruikers vinden alles via één zoekbalk: een adres, een perceel, een kaartlaag of een object uit een dataset.",
       "Beheerders zien per bron het type, of hij online is, wie er toegang toe heeft en in welke kaartlagen hij wordt gebruikt. Zo zie je meteen welke bron niet werkt, en welke je kunt hergebruiken of opruimen."
     ],

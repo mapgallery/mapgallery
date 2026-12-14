@@ -1,7 +1,7 @@
 ---
 title: "Kaartviewer keuzehulp"
 date: "2026-11-27T14:37:33.377Z"
-updated: "2026-12-01T22:34:57.740Z"
+updated: "2026-12-14T12:00:00.000Z"
 excerpt: "Een kaartviewer of geoplatform kies je meestal voor jaren. Op deze pagina staan de vragen die je een leverancier kunt stellen, waarom ze ertoe doen, en hoe MapGallery ze beantwoordt. Gebruik ze gerust ook als je andere pakketten vergelijkt."
 ---
 
@@ -41,9 +41,9 @@ Een kaartviewer wordt pas breed gebruikt als ook collega's buiten de GIS-afdelin
 
 MapGallery heeft één zoekbalk voor adressen, percelen, kaartlagen en metadata, en is gemaakt om zonder training te gebruiken. Naast de kaart bekijk je straatbeelden en luchtfoto's van Google Street View, Cyclomedia StreetSmart en Kavel10.
 
-## Open standaarden en je bestaande data
+## Open standaarden en jouw bestaande data
 
-Een pakket dat open standaarden ondersteunt, kan je bestaande services hergebruiken. En als je later wilt overstappen, neem je die services gewoon mee.
+Een pakket dat open standaarden ondersteunt, kan jouw bestaande services hergebruiken. En als je later wilt overstappen, neem je die services gewoon mee.
 
 MapGallery koppelt services via WMS, WFS, WMTS, TMS en Esri REST, en leest GeoJSON en 3D Tiles. Stijlen importeer en exporteer je als SLD of Mapbox/MapLibre JSON. Losse datasets uploaden gebruikers en beheerders zelf. MapGallery werkt volgens de principes van Common Ground.
 
@@ -85,7 +85,7 @@ MapGallery richt zich op raadplegen, delen en beheren. Data bewerk je in een GIS
 
 ## Open source
 
-Voor sommige organisaties is open source een harde eis. MapGallery is geen open source, maar een beheerde dienst die op open standaarden werkt. Je stijlen exporteer je als SLD of Mapbox/MapLibre JSON, en gekoppelde services blijven bij de bron. Zo blijft overstappen naar een ander pakket mogelijk.
+Voor sommige organisaties is open source een harde eis. MapGallery is geen open source, maar een beheerde dienst die op open standaarden werkt. Jouw stijlen exporteer je als SLD of Mapbox/MapLibre JSON, en gekoppelde services blijven bij de bron. Zo blijft overstappen naar een ander pakket mogelijk.
 
 ## Veelgestelde vragen
 
@@ -100,11 +100,11 @@ Dat verschilt per leverancier, en de meeste noemen geen prijs. MapGallery kost e
 
 ### Ik gebruik al een andere kaartviewer. Kan ik overstappen?
 
-Ja. Services via WMS, WFS, WMTS, TMS of Esri REST koppel je direct, en stijlen in SLD of Mapbox/MapLibre JSON importeer je. Staat je data al in een geoservice, dan ben je binnen 4 weken live. Zie [Overstappen naar MapGallery](/webgis/overstappen/).
+Ja. Services via WMS, WFS, WMTS, TMS of Esri REST koppel je direct, en stijlen in SLD of Mapbox/MapLibre JSON importeer je. Staat jouw data al in een geoservice, dan ben je binnen 4 weken live. Zie [Overstappen naar MapGallery](/webgis/overstappen/).
 
 ### Kan ik als gebruiker zelf de kaartstijl aanpassen?
 
-Ja. MapGallery laadt geen kant-en-klare afbeeldingen van een server; je browser tekent de kaart zelf. Daardoor pas je kleuren en stijlen zelf aan, en blijft de kaart scherp op een 4K-scherm.
+Ja. MapGallery laadt geen kant-en-klare afbeeldingen van een server; de browser tekent de kaart zelf. Daardoor pas je kleuren en stijlen zelf aan, en blijft de kaart scherp op een 4K-scherm.
 
 ### Kan ik per gebruikersgroep bepalen welke gegevens zichtbaar zijn?
 
@@ -124,7 +124,7 @@ Nee. Bewerken doe je in een GIS-pakket als QGIS, of in het veld met Cogo Collect
 
 ### Kan ik een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met je eigen data. Een proefperiode of pilot is ook mogelijk.
+Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
 :::
 
 <a href="/contact/" class="btn">Plan een demo</a> <a href="/kaartviewer/alternatieven-kaartviewer/" class="btn btn--outlined">Vergelijk kaartviewers</a>

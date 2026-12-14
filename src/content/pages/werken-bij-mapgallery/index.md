@@ -1,13 +1,13 @@
 ---
 title: "Werken bij MapGallery"
 date: "2025-09-15T14:32:06.515Z"
-updated: "2026-01-27T14:58:52.929Z"
-excerpt: "Bij MapGallery ben je geen nummer of radartje. Hier doe je ertoe. Je werkt in een hecht team waar je stem telt, je ideeën gehoord worden en je werk direct zichtbaar is voor klanten. Wij maken GIS-oplossingen die het verschil…"
+updated: "2026-12-14T12:00:00.000Z"
+excerpt: "Bij MapGallery ben je geen nummer of radartje. Hier doe je ertoe. Je werkt in een hecht team waar jouw stem telt, je ideeën gehoord worden en je werk direct zichtbaar is voor klanten. Wij maken GIS-oplossingen die het verschil…"
 cover: "./cover.png"
 coverAlt: ""
 ---
 
-Bij MapGallery ben je geen nummer of radartje. Hier doe je ertoe. Je werkt in een hecht team waar je stem telt, je ideeën gehoord worden en je werk direct zichtbaar is voor klanten. Wij maken GIS-oplossingen die het verschil maken — voor overheden, burgers en professionals.
+Bij MapGallery ben je geen nummer of radartje. Hier doe je ertoe. Je werkt in een hecht team waar jouw stem telt, je ideeën gehoord worden en je werk direct zichtbaar is voor klanten. Wij maken GIS-oplossingen die het verschil maken — voor overheden, burgers en professionals.
 
 > Klaar om jouw talent in te zetten voor GIS-projecten met impact?
 
@@ -91,6 +91,6 @@ Wij zijn klein, maar sterk. Iedereen kent elkaar bij naam. Je werkt samen met me
 
 ## Klaar om in te stappen?
 
-**Gebruik je talent om GIS-oplossingen te bouwen die ertoe doen.**
+**Gebruik jouw talent om GIS-oplossingen te bouwen die ertoe doen.**
 
 \[CTA-knoppen: Bekijk vacatures | Solliciteer direct\]

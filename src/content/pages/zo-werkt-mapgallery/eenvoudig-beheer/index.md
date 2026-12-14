@@ -1,7 +1,7 @@
 ---
-title: "Pas zelf je kaartomgeving aan"
+title: "Pas zelf jouw kaartomgeving aan"
 date: "2025-09-16T06:37:22.175Z"
-updated: "2026-01-21T18:52:08.512Z"
+updated: "2026-12-14T12:00:00.000Z"
 lead: "Beheerders voegen zelf kaartlagen toe, stellen collecties samen en bepalen wie wat ziet. Daar is geen ontwikkelaar voor nodig."
 excerpt: "In de beheeromgeving van MapGallery zie je hoe de kaartviewer wordt gebruikt, en beheer je kaartlagen, stijlen, gebruikers en rechten zelf."
 cover: "./cover.jpg"

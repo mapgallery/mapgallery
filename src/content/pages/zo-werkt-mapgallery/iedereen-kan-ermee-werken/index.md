@@ -1,7 +1,7 @@
 ---
 title: "Eenvoudig in gebruik"
 date: "2025-09-22T07:20:15.051Z"
-updated: "2026-05-21T09:47:05.413Z"
+updated: "2026-12-14T12:00:00.000Z"
 lead: "Van bestuurder tot uitvoerder op de bouwplaats: collega's werken ermee zonder training."
 excerpt: "Met MapGallery werk je snel met geodata, ook als je geen GIS-specialist bent. De interface is ontworpen voor gebruikers van alle niveaus: van beleidsmedewerker tot data-analist, van projectleider tot communicatieadviseur."
 cover: "./cover.jpg"
@@ -13,7 +13,7 @@ Met MapGallery werk je snel met geodata, ook als je geen GIS-specialist bent. De
 
 ## Geen GIS-achtergrond nodig
 
-Je maakt kaarten aan, kiest hoe gegevens worden getoond en deelt de kaart met een link. Alles werkt in de browser, zonder installatie. Je selecteert een dataset, kiest een visualisatie en publiceert jouw kaart – binnen enkele minuten.
+Je maakt kaarten aan, kiest hoe gegevens worden getoond en deelt de kaart met een link. Alles werkt in de browser, zonder installatie. Je selecteert een dataset, kiest een visualisatie en publiceert je kaart – binnen enkele minuten.
 
 ## Wie het gebruikt
 

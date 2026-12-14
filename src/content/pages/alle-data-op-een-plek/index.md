@@ -1,14 +1,14 @@
 ---
 title: "Alle data op één plek"
 date: "2025-09-22T07:10:46.305Z"
-updated: "2026-01-21T18:56:47.015Z"
-excerpt: "MapGallery is gebouwd als centraal platform waarin je jouw geo-informatiebronnen samenbrengt. Of je nu werkt met open standaarden, live API’s of statische datasets: je koppelt het aan, beheert het vanuit één plek en maakt het bruikbaar voor eindgebruikers en…"
+updated: "2026-12-14T12:00:00.000Z"
+excerpt: "MapGallery is gebouwd als centraal platform waarin je al je geo-informatiebronnen samenbrengt. Of je nu werkt met open standaarden, live API’s of statische datasets: je koppelt het aan, beheert het vanuit één plek en maakt het bruikbaar voor eindgebruikers en…"
 cover: "./cover.png"
 coverAlt: ""
-metaDescription: "Breng al je kaarten en GIS-data samen op één plek met MapGallery. Eén kaartviewer voor 2D en 3D, gekoppeld via OGC-standaarden en Esri REST."
+metaDescription: "Breng al jouw kaarten en GIS-data samen op één plek met MapGallery. Eén kaartviewer voor 2D en 3D, gekoppeld via OGC-standaarden en Esri REST."
 ---
 
-MapGallery is gebouwd als centraal platform waarin je jouw geo-informatiebronnen samenbrengt. Of je nu werkt met open standaarden, live API’s of statische datasets: je koppelt het aan, beheert het vanuit één plek en maakt het bruikbaar voor eindgebruikers en collega’s.
+MapGallery is gebouwd als centraal platform waarin je al je geo-informatiebronnen samenbrengt. Of je nu werkt met open standaarden, live API’s of statische datasets: je koppelt het aan, beheert het vanuit één plek en maakt het bruikbaar voor eindgebruikers en collega’s.
 
 ## Ondersteuning voor alle gangbare geo-standaarden
 
@@ -44,7 +44,7 @@ Daar heb je geen maatwerk of losse tools voor nodig.
 
 ## Beveiliging en architectuur
 
-MapGallery sluit aan op je bestaande IT:
+MapGallery sluit aan op jouw bestaande IT:
 
 -   Ondersteuning voor authenticatie en toegangsbeheer (OAuth2, OIDC)
     
