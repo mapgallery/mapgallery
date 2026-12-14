@@ -1,7 +1,7 @@
 ---
 title: "Kaartviewer"
 date: "2026-12-01T22:30:57.744Z"
-updated: "2026-12-02T09:24:22.999Z"
+updated: "2026-12-14T12:00:00.000Z"
 excerpt: "MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijken en delen geodata in de browser, in 2D en 3D, ook zonder GIS-kennis. Je bestaande geoservices koppel je direct, en je betaalt een vast bedrag per organisatie."
 children: ["/kaartviewer/alternatieven-kaartviewer/", "/kaartviewer/kaartviewer-keuzehulp/"]
 ---
@@ -13,6 +13,14 @@ MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijk
 Een kaartviewer is een website of applicatie waarin je kaarten en geodata bekijkt en doorzoekt. Hij haalt de data op uit geoservices, zoals die van je eigen GIS-afdeling of van PDOK, en toont die als kaartlagen. Een kaartviewer is het deel van een [webGIS](/webgis/) dat de gebruiker ziet.
 
 ## Wat je met de kaartviewer van MapGallery doet
+
+### Iedereen kan ermee werken, ook zonder GIS-kennis
+
+De viewer is Nederlandstalig, en collega's zoeken, bekijken en delen kaarten zonder training.
+
+### Data bij de bron
+
+MapGallery werkt volgens de principes van Common Ground: kaartlagen komen rechtstreeks uit de bron, zonder kopieën.
 
 ### Zoeken
 
@@ -89,6 +97,10 @@ Ja. Een kaart kan openbaar zijn of alleen toegankelijk voor ingelogde collega's.
 ### Kan ik de kaartviewer op mijn eigen website zetten?
 
 Ja. Via de API sluit je kaartlagen in op je website, intranet of zaaksysteem.
+
+### Past MapGallery bij Common Ground?
+
+MapGallery werkt volgens de principes van Common Ground. Kaartlagen worden opgehaald bij de bron via open standaarden zoals WMS, WFS, OGC API's en REST API's. MapGallery staat in de [GEMMA Softwarecatalogus](https://www.softwarecatalogus.nl/pakket/mapgallery).
 
 ### Kan ik eerst een demo zien?
 

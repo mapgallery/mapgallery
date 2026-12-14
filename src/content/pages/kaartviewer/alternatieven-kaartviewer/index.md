@@ -1,16 +1,18 @@
 ---
 title: "Kaartviewer kiezen"
 date: "2026-11-27T09:41:24.141Z"
-updated: "2026-12-07T20:30:12.793Z"
+updated: "2026-12-14T12:00:00.000Z"
 lead: "Vergelijk MapGallery met OneMap, KaartViewer, Spaqo, Atlas, GeoWeb, GeoApps, Tailormap en ArcGIS Online."
 metaTitle: "Alternatieven voor OneMap, KaartViewer en ArcGIS Online – kaartviewer kiezen"
-metaDescription: "Zoek je een alternatief voor OneMap, KaartViewer, Spaqo of ArcGIS Online? Vergelijk MapGallery met Atlas, GeoWeb, GeoApps en Tailormap: prijs, 3D, live data en open source."
+metaDescription: "Alternatieven voor OneMap, KaartViewer, Spaqo en ArcGIS Online. MapGallery: gebruiksvriendelijk, Nederlands en volgens de principes van Common Ground."
 excerpt: "Bijgewerkt: december 2026"
 ---
 
 Bijgewerkt: december 2026
 
-Zoek je een alternatief voor je kaartviewer of webGIS, zoals OneMap, KaartViewer, Spaqo of ArcGIS Online? MapGallery is een Nederlandse kaartviewer en geoplatform voor de hele organisatie, in 2D en 3D en met live data. Het is gehost in Nederland, ISO 27001-gecertificeerd en heeft een vaste prijs per organisatie.
+MapGallery is een gebruiksvriendelijke, Nederlandse kaartviewer die werkt volgens de principes van Common Ground: iedereen in de organisatie kan ermee werken zonder GIS-kennis, en kaartlagen komen rechtstreeks uit de bron.
+
+Zoek je een alternatief voor je kaartviewer of webGIS, zoals OneMap, KaartViewer, Spaqo of ArcGIS Online? MapGallery is gehost in Nederland, ISO 27001-gecertificeerd en heeft een vaste prijs per organisatie. 2D, 3D en live data zitten in dezelfde viewer.
 
 OneMap en KaartViewer gaan op in Spaqo van GeoSquare. Andere kaartviewers voor gemeenten, veiligheidsregio's, waterschappen en bedrijven zijn Atlas (Delta10), GeoWeb (Sweco en Esri Nederland), GeoApps (MapGear), Tailormap (B3Partners) en ArcGIS Online (Esri). Hieronder lees je per pakket wat het is, wanneer MapGallery een goed alternatief is en wanneer het andere pakket beter past.
 
@@ -38,29 +40,31 @@ Gebaseerd op de websites van de leveranciers, december 2026. Een streepje beteke
 
 ### Voor gebruikers
 
+-   Iedereen kan ermee werken, ook zonder GIS-kennis. Eén zoekbalk vindt adressen, percelen, kaartlagen en metadata, en collega's werken er zonder training mee.
+-   Een Nederlandse leverancier, een Nederlandstalige viewer en ondersteuning in het Nederlands. MapGallery draait in Nederlandse datacenters van TransIP.
+-   MapGallery werkt volgens de principes van Common Ground: kaartlagen komen via open standaarden als WMS, WFS en OGC API's rechtstreeks uit de bron, zonder kopieën.
 -   Een vaste prijs per organisatie, vanaf €5.000 per jaar, ongeacht het aantal gebruikers. De prijs staat op onze site.
 -   2D-kaarten en 3D-modellen in dezelfde viewer.
 -   Je browser tekent de kaart zelf. Daardoor pas je als gebruiker zelf kleuren en stijlen aan, filter en selecteer je objecten direct op de kaart, en blijft de kaart scherp op een 4K-scherm.
 -   Live data in 2D en 3D, zoals verkeer, storingen of treinposities, via WebSockets, MQTT, Kafka of polling.
 -   Straatbeelden en luchtfoto's naast de kaart: Google Street View, Cyclomedia StreetSmart, en de panorama's en birdviews van Kavel10.
--   Eén zoekbalk voor adressen, percelen, kaartlagen en metadata. Collega's zonder GIS-kennis werken er zonder training mee.
 -   Gebruikers en beheerders voegen zelf datasets toe aan het platform door ze te uploaden.
 
 ### Voor beheerders en ontwikkelaars
 
 -   Rollen en rechten tot op veldniveau. Naast gebruiker, redacteur en beheerder bepaal je per gebruikersgroep welke velden van een dataset zichtbaar zijn.
--   Meerdere organisaties beheren vanuit één omgeving, bijvoorbeeld voor een samenwerkingsverband of een regio.
 -   Een dashboard dat laat zien hoe de omgeving wordt gebruikt, en welke services goed werken en welke falen.
 -   Templates waarmee je zelf bepaalt hoe de informatie over een object op de kaart eruitziet.
--   Een REST API om de omgeving te automatiseren met een script of een AI-agent, en om eigen viewers en dashboards te bouwen.
 -   WMS, WFS, WMTS, TMS, Esri REST, GeoJSON, 3D Tiles en webhooks om informatie uit andere systemen op te halen of erheen te sturen. Via de MapGallery API sluit je kaartlagen in op je eigen website of in een andere applicatie. Stijlen importeer en exporteer je als SLD of Mapbox/MapLibre JSON.
--   ISO 27001-certificering en toegankelijk volgens WCAG 2.2 AA. Hosting in Nederlandse datacenters, en geen data naar partijen buiten de EU. Collega's loggen in met OIDC of Microsoft Entra ID.
+-   ISO 27001-certificering en toegankelijk volgens WCAG 2.2 AA. Geen data naar partijen buiten de EU. Collega's loggen in met OIDC of Microsoft Entra ID.
+-   Een REST API om de omgeving te automatiseren met een script of een AI-agent, en om eigen viewers en dashboards te bouwen.
+-   Meerdere organisaties beheren vanuit één omgeving, bijvoorbeeld voor een samenwerkingsverband of een regio.
 
 ## MapGallery als alternatief voor OneMap
 
 OneMap is een cloudplatform van NieuwlandGeo, nu onderdeel van GeoSquare, waarin je zelf kaarten maakt, publiceert en hergebruikt. Met widgets en een API toon je die kaarten in andere systemen. GeoSquare voegt OneMap en KaartViewer samen in het nieuwe platform Spaqo.
 
-Gebruik je nu OneMap en kijk je rond, dan is MapGallery een alternatief als je live data nodig hebt of als gebruikers zelf de opmaak van kaartlagen willen aanpassen. Eigen viewers en dashboards bouw je op de REST API, en met templates bepaal je hoe objectinformatie eruitziet. Bestaande services via WMS, WFS of Esri REST koppel je direct. Op [Overstappen naar MapGallery](/webgis/overstappen/) lees je hoe dat gaat.
+Gebruik je nu OneMap en kijk je rond, dan is MapGallery een alternatief als je een kaartviewer zoekt die de hele organisatie zonder GIS-kennis kan gebruiken, van een Nederlandse leverancier en gehost in Nederland. MapGallery werkt volgens de principes van Common Ground, en je hoeft niet te wachten op een migratietraject naar Spaqo. Bestaande services via WMS, WFS of Esri REST koppel je direct. Gebruikers passen zelf de opmaak van kaartlagen aan en zien live data in dezelfde viewer. Met templates bepaal je hoe objectinformatie eruitziet, en eigen viewers en dashboards bouw je op de REST API. Op [Overstappen naar MapGallery](/webgis/overstappen/) lees je hoe de overstap gaat.
 
 Blijf bij OneMap of Spaqo als je veel maatwerk met widgets en eigen HTML hebt gebouwd, of als je de rest van je GIS al bij GeoSquare afneemt.
 
@@ -68,7 +72,7 @@ Blijf bij OneMap of Spaqo als je veel maatwerk met widgets en eigen HTML hebt ge
 
 KaartViewer Suite van GeoNovation, nu onderdeel van GeoSquare, bestaat uit een viewer, een dataportaal en story maps (KaartVerhaal). Volgens GeoSquare gebruiken meer dan 85 gemeenten het pakket. Je kunt er data in bewerken en ruimtelijk analyseren. KaartViewer gaat verder als onderdeel van Spaqo.
 
-MapGallery is een alternatief voor KaartViewer als je vooral data wilt raadplegen en delen met de hele organisatie. Gebruikers passen zelf de opmaak van kaartlagen aan, filteren en selecteren op de kaart, zien live data in dezelfde viewer en voegen zelf datasets toe. StreetSmart-beelden van Cyclomedia bekijk je ook in MapGallery.
+MapGallery is een alternatief voor KaartViewer als je data vooral wilt raadplegen en delen met de hele organisatie, ook met collega's zonder GIS-kennis. MapGallery komt van een Nederlandse leverancier, is gehost in Nederland en werkt volgens de principes van Common Ground. Ook hier hoef je niet te wachten op een migratietraject naar Spaqo. Gebruikers passen zelf de opmaak van kaartlagen aan, filteren en selecteren op de kaart, zien live data in dezelfde viewer en voegen zelf datasets toe. StreetSmart-beelden van Cyclomedia bekijk je ook in MapGallery.
 
 KaartViewer of Spaqo past beter als je in de viewer data wilt bewerken, ruimtelijke analyses wilt doen of veel integreert met GeoServer.
 
@@ -76,7 +80,7 @@ KaartViewer of Spaqo past beter als je in de viewer data wilt bewerken, ruimteli
 
 Spaqo is het nieuwe platform van GeoSquare. Het bundelt KaartViewer Suite en OneMap: een viewer, dataportaal, dashboard, story maps en een veld-app, beheerd vanuit één omgeving. Je neemt alleen de modules af die je nodig hebt. Spaqo is gebouwd op PostGIS en GeoServer.
 
-Moet je van OneMap of KaartViewer toch overstappen naar Spaqo, vergelijk dan ook MapGallery. MapGallery is een alternatief als je live data nodig hebt, MapGallery via een API aan je eigen systemen wilt koppelen, of meerdere organisaties vanuit één omgeving wilt beheren.
+Moet je van OneMap of KaartViewer toch overstappen naar Spaqo, vergelijk dan ook MapGallery. MapGallery is een alternatief voor Spaqo als je een kaartviewer zoekt die de hele organisatie zonder GIS-kennis kan gebruiken, van een Nederlandse leverancier en gehost in Nederland. MapGallery werkt volgens de principes van Common Ground: kaartlagen komen via WMS, WFS en OGC API's rechtstreeks uit de bron, zonder kopieën. Heb je ook live data of 3D nodig, dan zit dat in dezelfde viewer.
 
 Spaqo past beter als je één loket wilt voor viewer, dataportaal, dashboard, story maps en een veld-app.
 
@@ -84,7 +88,7 @@ Spaqo past beter als je één loket wilt voor viewer, dataportaal, dashboard, st
 
 Atlas van Delta10 is een geoportaal voor gemeenten. Het is volledig open source, heeft de Common Ground-status Goud en wordt samen met gemeenten doorontwikkeld in de Atlas Community. Atlas koppelt met Haal Centraal BRK, BRP en het Handelsregister.
 
-MapGallery is een alternatief voor Atlas als je 3D of live data nodig hebt. MapGallery werkt ook volgens de principes van Common Ground, en met veldrechten bepaal je per gebruikersgroep welke gegevens zichtbaar zijn.
+MapGallery is een alternatief voor Atlas als je een beheerde dienst wilt met 3D of live data, en ook volgens de principes van Common Ground wilt werken. Iedereen in de organisatie werkt ermee zonder GIS-kennis, en met veldrechten bepaal je per gebruikersgroep welke gegevens zichtbaar zijn.
 
 Atlas past beter als open source een harde eis is, of als je gegevens uit de BRP in de viewer wilt tonen.
 
@@ -92,7 +96,7 @@ Atlas past beter als open source een harde eis is, of als je gegevens uit de BRP
 
 GeoWeb is een gisviewer van Sweco Nederland en Esri Nederland, op de markt sinds 2003. Volgens de makers werken 10.000 professionals bij 135 organisaties ermee, van gemeenten en waterschappen tot water- en energiebedrijven. Je stelt GeoWeb samen uit modules, het werkt online en offline, en er zijn koppelingen met onder meer SAP, SharePoint, Relatics en FileNet. GeoWeb is ISO 27017-gecertificeerd en voldoet volgens de makers aan WCAG 2.2 AA.
 
-MapGallery is een alternatief voor GeoWeb als je live data in 2D en 3D zoekt, vooraf wilt weten wat je betaalt, en een viewer wilt die collega's zonder training gebruiken. ArcGIS-services koppel je direct, via WMS, WFS of Esri REST. Met andere systemen koppel je via webhooks, de REST API, Kafka, MQTT of WebSockets, en eigen toepassingen bouw je op de REST API.
+MapGallery is een alternatief voor GeoWeb als je een viewer wilt die collega's zonder GIS-kennis en zonder training gebruiken. MapGallery werkt volgens de principes van Common Ground: kaartlagen komen via open standaarden als WMS, WFS en OGC API's rechtstreeks uit de bron, zonder dat je een Esri-omgeving nodig hebt. Heb je ArcGIS-services, dan koppel je die direct via Esri REST. Verder zie je live data in 2D en 3D, en weet je vooraf wat je betaalt. Met andere systemen koppel je via webhooks, de REST API, Kafka, MQTT of WebSockets.
 
 GeoWeb past beter als je kant-en-klare koppelingen met SAP of SharePoint wilt, offline wilt werken of veel maatwerk via modules en extensies nodig hebt.
 
@@ -100,7 +104,7 @@ GeoWeb past beter als je kant-en-klare koppelingen met SAP of SharePoint wilt, o
 
 GeoApps van MapGear is een platform voor kaartviewers, verhalende websites, dashboards en participatie-apps. MapGear levert daarnaast PraatMee voor inwonersparticipatie en een digitale kaarttafel (TouchTable).
 
-MapGallery is een alternatief voor GeoApps als je een interne viewer zoekt voor de hele organisatie, met 3D, live data en één zoekbalk voor al je data.
+MapGallery is een alternatief voor GeoApps als je een interne viewer zoekt die de hele organisatie zonder GIS-kennis kan gebruiken, van een Nederlandse leverancier en gehost in Nederland. MapGallery werkt volgens de principes van Common Ground. Je betaalt een vaste prijs per organisatie, ongeacht het aantal gebruikers, en krijgt 3D, live data en één zoekbalk voor al je data.
 
 GeoApps past beter als participatie van inwoners of verhalende kaartwebsites voorop staan.
 
@@ -108,7 +112,7 @@ GeoApps past beter als participatie van inwoners of verhalende kaartwebsites voo
 
 Tailormap van B3Partners is een open source webviewer op basis van OSGeo. Je stelt zelf kaarten samen en kunt online filteren, analyseren en data bewerken. Voor 3D gebruikt Tailormap Cesium. Je kunt het zelf installeren met Docker.
 
-MapGallery is een alternatief voor Tailormap als je hosting en beheer niet zelf wilt doen, of als je live data nodig hebt. Je krijgt een beheerde dienst met ISO 27001 voor een vaste prijs, en wil je toch zelf ontwikkelen, dan bouw je eigen viewers op de REST API.
+MapGallery is een alternatief voor Tailormap als je een viewer zoekt die de hele organisatie zonder GIS-kennis kan gebruiken, en je hosting en beheer niet zelf wilt doen. Beide pakketten gebruiken open standaarden; MapGallery werkt ook volgens de principes van Common Ground. Je krijgt een beheerde dienst met ISO 27001, gehost in Nederland, voor een vaste prijs. Live data zit in dezelfde viewer, en wil je toch zelf ontwikkelen, dan bouw je eigen viewers op de REST API.
 
 Tailormap past beter als je open source wilt, zelf wilt ontwikkelen of zelf wilt hosten.
 
@@ -116,7 +120,7 @@ Tailormap past beter als je open source wilt, zelf wilt ontwikkelen of zelf wilt
 
 ArcGIS Online is het cloudplatform van Esri, het Amerikaanse bedrijf achter ArcGIS. Je maakt er kaarten, apps en dashboards mee, doet ruimtelijke analyses en beheert geodata. Esri host de dienst zelf. Je betaalt per gebruiker met jaarlicenties, en voor opslag en analyses gebruik je credits.
 
-MapGallery is een alternatief voor ArcGIS Online als je vooral kaarten wilt bekijken en delen met de hele organisatie, voor een vaste prijs per organisatie in plaats van per gebruiker. MapGallery draait in Nederlandse datacenters en stuurt geen data naar partijen buiten de EU. Bestaande ArcGIS-services koppel je direct via Esri REST, WMS of WFS, dus je hoeft je data niet te verhuizen.
+MapGallery is een alternatief voor ArcGIS Online als je een Nederlandse leverancier met hosting in Nederland zoekt in plaats van een Amerikaanse cloud. MapGallery draait in Nederlandse datacenters van TransIP en stuurt geen data naar partijen buiten de EU. Je betaalt een vaste prijs per organisatie in plaats van per gebruiker, en wie vooral kaarten bekijkt en deelt, heeft geen GIS-kennis nodig. Bestaande ArcGIS-services koppel je direct via Esri REST, WMS of WFS, dus je hoeft je data niet te verhuizen.
 
 ArcGIS Online past beter als je analyses en datamanagement in dezelfde omgeving wilt doen, of als je veel werkt met ArcGIS Pro, Survey123 of andere onderdelen van ArcGIS. Je kunt MapGallery ook naast ArcGIS gebruiken: de GIS-specialisten blijven in ArcGIS werken, de rest van de organisatie kijkt in MapGallery.
 
@@ -125,11 +129,11 @@ ArcGIS Online past beter als je analyses en datamanagement in dezelfde omgeving 
 :::faq
 ### Welke alternatieven zijn er voor OneMap?
 
-Een alternatief voor OneMap is MapGallery, een Nederlandse kaartviewer met 3D, live data en een vaste prijs per organisatie. Andere opties zijn Spaqo van GeoSquare, waarin OneMap opgaat, Atlas van Delta10, GeoWeb van Sweco en Esri Nederland, GeoApps van MapGear en Tailormap van B3Partners.
+Een alternatief voor OneMap is MapGallery, een Nederlandse kaartviewer die iedereen in de organisatie zonder GIS-kennis gebruikt en die werkt volgens de principes van Common Ground. Je krijgt 3D, live data en een vaste prijs per organisatie. Andere opties zijn Spaqo van GeoSquare, waarin OneMap opgaat, Atlas van Delta10, GeoWeb van Sweco en Esri Nederland, GeoApps van MapGear en Tailormap van B3Partners.
 
 ### Welke alternatieven zijn er voor KaartViewer?
 
-Een alternatief voor KaartViewer is MapGallery, een kaartviewer voor de hele organisatie waarin gebruikers zelf de opmaak van kaartlagen aanpassen en live data zien. Andere opties zijn Spaqo van GeoSquare, de opvolger van KaartViewer, Atlas, GeoWeb, GeoApps en Tailormap.
+Een alternatief voor KaartViewer is MapGallery, een Nederlandse kaartviewer voor de hele organisatie, ook zonder GIS-kennis, die werkt volgens de principes van Common Ground. Gebruikers passen zelf de opmaak van kaartlagen aan en zien live data. Andere opties zijn Spaqo van GeoSquare, de opvolger van KaartViewer, Atlas, GeoWeb, GeoApps en Tailormap.
 
 ### Wat is de opvolger van OneMap en KaartViewer?
 
@@ -137,27 +141,39 @@ GeoSquare bundelt OneMap en KaartViewer Suite in Spaqo. Moet je daardoor toch mi
 
 ### Welke alternatieven zijn er voor ArcGIS Online?
 
-Voor het bekijken en delen van kaarten is MapGallery een alternatief voor ArcGIS Online: gehost in Nederland, met een vaste prijs per organisatie in plaats van per gebruiker. Je ArcGIS-services koppel je direct. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10 en Tailormap van B3Partners. Voor analyses en het bewerken van data heb je daarnaast een GIS-pakket nodig, zoals ArcGIS of QGIS.
+Voor het bekijken en delen van kaarten is MapGallery een alternatief voor ArcGIS Online: een Nederlandse leverancier, gehost in Nederland, met een vaste prijs per organisatie in plaats van per gebruiker, en te gebruiken zonder GIS-kennis. Je ArcGIS-services koppel je direct. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10 en Tailormap van B3Partners. Voor analyses en het bewerken van data heb je daarnaast een GIS-pakket nodig, zoals ArcGIS of QGIS.
 
 ### Welke alternatieven zijn er voor GeoWeb?
 
-Een alternatief voor GeoWeb is MapGallery, met live data in 2D en 3D, een vaste prijs per organisatie en een viewer die collega's zonder training gebruiken. ArcGIS-services koppel je direct. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10, GeoApps van MapGear en Tailormap van B3Partners.
+Een alternatief voor GeoWeb is MapGallery, een viewer die collega's zonder GIS-kennis en zonder training gebruiken. MapGallery werkt volgens de principes van Common Ground en heeft live data in 2D en 3D en een vaste prijs per organisatie. ArcGIS-services koppel je direct. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10, GeoApps van MapGear en Tailormap van B3Partners.
 
 ### Welke alternatieven zijn er voor Atlas van Delta10?
 
-Een alternatief voor Atlas is MapGallery, als je 3D of live data nodig hebt en per gebruikersgroep wilt bepalen welke gegevens zichtbaar zijn. Andere opties zijn Spaqo van GeoSquare, GeoWeb van Sweco en Esri Nederland, GeoApps van MapGear en Tailormap van B3Partners.
+Een alternatief voor Atlas is MapGallery, als je een beheerde dienst wilt met 3D of live data. MapGallery werkt ook volgens de principes van Common Ground, iedereen werkt ermee zonder GIS-kennis, en je bepaalt per gebruikersgroep welke gegevens zichtbaar zijn. Andere opties zijn Spaqo van GeoSquare, GeoWeb van Sweco en Esri Nederland, GeoApps van MapGear en Tailormap van B3Partners.
 
 ### Welke alternatieven zijn er voor Tailormap?
 
-Wil je hosting en beheer niet zelf doen, dan is MapGallery een alternatief voor Tailormap: een beheerde dienst met ISO 27001, een vaste prijs en live data. Andere opties zijn Atlas van Delta10, dat ook open source is, Spaqo van GeoSquare, GeoWeb en GeoApps.
+Wil je een viewer die iedereen zonder GIS-kennis gebruikt, en hosting en beheer niet zelf doen, dan is MapGallery een alternatief voor Tailormap: een beheerde dienst met ISO 27001, gehost in Nederland, voor een vaste prijs. Andere opties zijn Atlas van Delta10, dat ook open source is, Spaqo van GeoSquare, GeoWeb en GeoApps.
 
 ### Welke alternatieven zijn er voor Spaqo?
 
-Een alternatief voor Spaqo is MapGallery, als je live data in 2D en 3D nodig hebt, MapGallery via een API aan je eigen systemen wilt koppelen, of meerdere organisaties vanuit één omgeving wilt beheren. Andere opties zijn Atlas van Delta10, GeoWeb van Sweco en Esri Nederland, GeoApps van MapGear en Tailormap van B3Partners.
+Een alternatief voor Spaqo is MapGallery, een Nederlandse kaartviewer die de hele organisatie zonder GIS-kennis kan gebruiken en die werkt volgens de principes van Common Ground. Live data en 3D zitten in dezelfde viewer. Andere opties zijn Atlas van Delta10, GeoWeb van Sweco en Esri Nederland, GeoApps van MapGear en Tailormap van B3Partners.
 
 ### Welke alternatieven zijn er voor GeoApps van MapGear?
 
-Zoek je een interne viewer voor de hele organisatie, dan is MapGallery een alternatief voor GeoApps, met 3D, live data en één zoekbalk voor al je data. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10, GeoWeb van Sweco en Esri Nederland en Tailormap van B3Partners.
+Zoek je een interne viewer die de hele organisatie zonder GIS-kennis kan gebruiken, dan is MapGallery een alternatief voor GeoApps. MapGallery komt van een Nederlandse leverancier, werkt volgens de principes van Common Ground en heeft een vaste prijs per organisatie. Andere opties zijn Spaqo van GeoSquare, Atlas van Delta10, GeoWeb van Sweco en Esri Nederland en Tailormap van B3Partners.
+
+### Past MapGallery bij Common Ground?
+
+MapGallery werkt volgens de principes van Common Ground. Kaartlagen worden opgehaald bij de bron via open standaarden zoals WMS, WFS, OGC API's en REST API's. MapGallery staat in de [GEMMA Softwarecatalogus](https://www.softwarecatalogus.nl/pakket/mapgallery).
+
+### Is MapGallery gebruiksvriendelijk?
+
+Ja. MapGallery is gemaakt voor de hele organisatie, niet alleen voor GIS-specialisten. Je zoekt op adres, perceel of kaartlaag, zet lagen aan en uit en deelt een kaart met een link. De viewer is Nederlandstalig en je krijgt ondersteuning in het Nederlands.
+
+### Is MapGallery een Nederlands pakket?
+
+Ja. MapGallery wordt ontwikkeld door MapGallery B.V. in Hoorn. De applicatie en alle data staan in Nederlandse datacenters van TransIP, en er gaat geen data naar partijen buiten de EU.
 
 ### Wat is het verschil tussen een kaartviewer en een GIS-pakket?
 

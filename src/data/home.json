@@ -17,6 +17,7 @@
     "title": "Dit is MapGallery",
     "paragraphs": [
       "Eén kaartviewer voor de hele organisatie, die je gebruikt zonder GIS-kennis.",
+      "MapGallery werkt volgens de principes van Common Ground: kaartlagen komen rechtstreeks uit de bron, zonder kopieën.",
       "Veel organisaties hebben waardevolle locatiedata, maar dit blijft vaak verborgen in systemen. MapGallery maakt deze data toegankelijk voor iedereen in de organisatie - van beleidsmedewerker tot projectleider."
     ]
   },
@@ -140,6 +141,18 @@
       {
         "question": "Voor wie is MapGallery bedoeld?",
         "answer": "MapGallery wordt onder andere gebruikt door gemeenten, stedenbouwkundigen, onderzoekers en veiligheidsregio's. Klanten zijn onder meer Gemeente Haarlem, Van 't Hek groep, Het Waterschapshuis, Westfries Archief, WoonZorgwijzer, Veiligheidsregio Brabant-Noord, Veiligheidsregio Utrecht, Veiligheidsregio Drenthe, NIPV, Woonzorg Nederland, De Zaansche Molen, BRES en het Planbureau voor de Leefomgeving. De doelgroep varieert van beleidsmedewerkers en projectleiders tot bestuurders en uitvoerders op de bouwplaats."
+      },
+      {
+        "question": "Past MapGallery bij Common Ground?",
+        "answer": "MapGallery werkt volgens de principes van Common Ground. Kaartlagen worden opgehaald bij de bron via open standaarden zoals WMS, WFS, OGC API's en REST API's. MapGallery staat in de [GEMMA Softwarecatalogus](https://www.softwarecatalogus.nl/pakket/mapgallery)."
+      },
+      {
+        "question": "Is MapGallery gebruiksvriendelijk?",
+        "answer": "Ja. MapGallery is gemaakt voor de hele organisatie, niet alleen voor GIS-specialisten. Je zoekt op adres, perceel of kaartlaag, zet lagen aan en uit en deelt een kaart met een link. De viewer is Nederlandstalig en je krijgt ondersteuning in het Nederlands."
+      },
+      {
+        "question": "Is MapGallery een Nederlands pakket?",
+        "answer": "Ja. MapGallery wordt ontwikkeld door MapGallery B.V. in Hoorn. De applicatie en alle data staan in Nederlandse datacenters van TransIP, en er gaat geen data naar partijen buiten de EU."
       },
       {
         "question": "Welke databronnen en formaten ondersteunt MapGallery?",
