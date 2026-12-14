@@ -120,7 +120,7 @@ Tailormap past beter als je open source wilt, zelf wilt ontwikkelen of zelf wilt
 
 ArcGIS Online is het cloudplatform van Esri, het Amerikaanse bedrijf achter ArcGIS. Je maakt er kaarten, apps en dashboards mee, doet ruimtelijke analyses en beheert geodata. Esri host de dienst zelf. Je betaalt per gebruiker met jaarlicenties, en voor opslag en analyses gebruik je credits.
 
-MapGallery is een alternatief voor ArcGIS Online als je een Nederlandse leverancier met hosting in Nederland zoekt in plaats van een Amerikaanse cloud. MapGallery draait in Nederlandse datacenters van TransIP en stuurt geen data naar partijen buiten de EU. Je betaalt een vaste prijs per organisatie in plaats van per gebruiker, en wie vooral kaarten bekijkt en deelt, heeft geen GIS-kennis nodig. Bestaande ArcGIS-services koppel je direct via Esri REST, WMS of WFS, dus je hoeft je data niet te verhuizen.
+MapGallery is een alternatief voor ArcGIS Online als je een Nederlandse leverancier met hosting in Nederland zoekt in plaats van een Amerikaanse cloud. MapGallery draait in Nederlandse datacenters van TransIP en stuurt geen data naar partijen buiten de EU. Je betaalt een vaste prijs per organisatie in plaats van per gebruiker, en wie vooral kaarten bekijkt en deelt, heeft geen GIS-kennis nodig. Bestaande ArcGIS-services koppel je direct via Esri REST, WMS of WFS, dus jouw data hoeft niet te verhuizen.
 
 ArcGIS Online past beter als je analyses en datamanagement in dezelfde omgeving wilt doen, of als je veel werkt met ArcGIS Pro, Survey123 of andere onderdelen van ArcGIS. Je kunt MapGallery ook naast ArcGIS gebruiken: de GIS-specialisten blijven in ArcGIS werken, de rest van de organisatie kijkt in MapGallery.
 

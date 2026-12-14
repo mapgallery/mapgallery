@@ -47,6 +47,16 @@ Text in Markdown… Images: `![Alt text](./kaartviewer.png)`, file in the same f
 
 Tags: `klantverhalen` (Onze klanten), `nieuws` (Nieuws), `vacature`. Set `hidden: true` to build a post without listing it.
 
+## Writing copy
+
+The site addresses the reader in the professional jij-vorm, never with 'u'. This also applies to `public/llms.txt`.
+
+- Write 'jouw' when the stress is on the reader's own things: jouw data, jouw organisatie, jouw bestaande services, jouw huidige viewer, de demo met jouw eigen data. Also write 'jouw' when the possessive opens the sentence ("Jouw stijlen exporteer je als SLD").
+- Write 'je' when it is unstressed and in fixed phrases: je eigen GIS-server, op je website, je cv, "Staat je vraag er niet bij?".
+- Write 'jij' only for emphasis ("jij bepaalt wie wat mag zien").
+- Avoid 'je jouw' and 'jouw' twice in one sentence. If the thing does not really belong to the reader, rewrite the sentence: "De browser tekent de kaart zelf", not "Jouw browser …".
+- Exception: the privacy policy keeps 'jouw gegevens' and 'jouw rechten'.
+
 ## Deploying
 
 The site is published from `main` of [mapgallery/mapgallery](https://github.com/mapgallery/mapgallery) to GitHub Pages at https://mapgallery.eu. GitHub builds it: there is no upload step.

@@ -13,7 +13,7 @@ Bij MapGallery ben je geen nummer of radartje. Hier doe je ertoe. Je werkt in ee
 
 ## Geen lagen, geen ruis. Gewoon samen bouwen
 
-Bij ons geen eindeloze vergaderstructuren of managementlagen. Je spreekt direct met collega’s die jouw werk waarderen en je uitdagen om te groeien. Successen vieren we samen. Fouten? Die lossen we op en we leren ervan.
+Bij ons geen eindeloze vergaderstructuren of managementlagen. Je spreekt direct met collega’s die je werk waarderen en je uitdagen om te groeien. Successen vieren we samen. Fouten? Die lossen we op en we leren ervan.
 
 ## Dit is MapGallery
 
@@ -41,7 +41,7 @@ Andere klanten:
 
 **Arbeidsvoorwaarden**
 
--   Marktconform salaris, passend bij jouw ervaring
+-   Marktconform salaris, passend bij je ervaring
     
 -   30 vakantiedagen (bij fulltime dienstverband)
 -   Goede pensioenregeling
