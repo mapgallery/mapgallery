@@ -31,7 +31,7 @@ Een kaartviewer of geoplatform kies je meestal voor jaren. Op deze pagina staan 
 
 ## Prijs en licentie
 
-Sommige leveranciers rekenen per gebruiker of per module, en de meeste noemen geen prijs op hun website. Dan weet je pas na een offertetraject wat het kost, en kost elke extra collega geld. Vraag daarom of de prijs meegroeit met het aantal gebruikers, en welke modules je los moet afnemen.
+Sommige leveranciers rekenen per gebruiker of per module, en de meeste noemen geen prijs op hun website. Dan weet je pas na de eerste factuur wat het kost. Vraag daarom of de prijs meegroeit met het aantal gebruikers, en welke modules je los moet afnemen.
 
 MapGallery kost een vast bedrag per organisatie, vanaf €5.000 per jaar. Het aantal gebruikers maakt niet uit, en de prijs staat op onze site. Bij een overstap betaal je eenmalig voor de inrichting; dat bedrag hangt af van het aantal kaartlagen.
 
