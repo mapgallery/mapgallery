@@ -1,0 +1,262 @@
+---
+// Homepage hero: text left, the product videos right (chapters from home.json → hero.chapters, one after the
+// other), their colours glowing across the hero behind a navy layer.
+import type { HeroChapter } from '../lib/hero';
+import { SITE } from '../lib/site';
+import type home from '../data/home.json';
+
+interface Props { hero: typeof home.hero; chapters: HeroChapter[] }
+const { hero, chapters } = Astro.props;
+---
+  <section class="hero">
+    <div class="hero__media" aria-hidden="true"><canvas class="hero__glow" width="96" height="58" data-hero-glow></canvas></div>
+    <div class="hero__inner wrap">
+      <div class="hero__text">
+        <p class="hero__kicker">{hero.kicker}</p>
+        <h1>{hero.title}</h1>
+        <p class="hero__intro">{hero.intro}</p>
+        <div class="actions">
+          <a class="btn btn--light" href={hero.primary.href}>{hero.primary.label}</a>
+          <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+        <ul class="checks hero__checks">
+          {hero.checks.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+
+      <div class="stage" data-chapters={JSON.stringify(chapters)}>
+        <div class="stage__frame">
+          <!-- Two videos take turns: the next chapter loads in the hidden one, so the switch has no gap.
+               The 720 file is for phones; the <source> media query picks it. -->
+          <video class="stage__video" muted playsinline preload="metadata" poster={chapters[0].poster}
+            aria-label={chapters[0].label} data-hero-video data-chapter="0">
+            <source src={chapters[0].src720} type="video/mp4" media="(max-width: 768px)" />
+            <source src={chapters[0].src1280} type="video/mp4" />
+          </video>
+          <video class="stage__video" muted playsinline preload="none" aria-hidden="true" data-hero-video></video>
+          <p class="stage__credit">Bron: <span data-hero-credit>{chapters[0].credit}</span></p>
+        </div>
+        <div class="stage__bar" data-hero-controls hidden>
+          <button class="stage__toggle" type="button" data-hero-toggle aria-label="Video afspelen">
+            <svg class="stage__pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            <svg class="stage__play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="stage__chips" role="group" aria-label="Video's">
+            {chapters.map((c, i) => <button class="stage__chip" type="button" aria-pressed={String(i === 0)} data-hero-chip>{c.chip}</button>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // Hero: the chapters (home.json → hero.chapters, via data-chapters) play in turn while the hero is in view; the chips switch
+  // chapter and the button pauses and resumes. With reduced motion nothing starts by itself.
+  // Two <video>s take turns: once the clip on screen is fully downloaded, the next chapter loads in the hidden one
+  // (so one download at a time), and on a switch the old clip stays on screen until the new one plays, then they
+  // crossfade. The hidden one has aria-hidden="true". Ambilight: the video on screen is painted onto the tiny
+  // canvas behind the hero.
+  import type { HeroChapter } from '../lib/hero';
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const stage = document.querySelector<HTMLElement>('[data-chapters]');
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('[data-hero-video]')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-hero-chip]')];
+  const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+  const credit = document.querySelector<HTMLElement>('[data-hero-credit]');
+  const ctx = document.querySelector<HTMLCanvasElement>('[data-hero-glow]')?.getContext('2d');
+  if (hero && stage && videos.length === 2 && toggle && credit) {
+    const chapters: HeroChapter[] = JSON.parse(stage.dataset.chapters!);
+    let shown = videos[0]; // the video on screen
+    let next: HTMLVideoElement | null = null; // the other video, once it is to take over
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches; // the visitor wants it playing
+    let inView = false;
+    const other = () => (shown === videos[0] ? videos[1] : videos[0]);
+    const chapterOf = (v: HTMLVideoElement) => Number(v.dataset.chapter ?? -1);
+    const after = (i: number) => (i + 1) % chapters.length;
+
+    // Blur and colour on the 96x58 canvas itself. Repaint on every 3rd video frame (about 10 a second: copying a
+    // video frame costs ~1.5 ms in Firefox) and blend it 30% into the last, so the glow drifts instead of
+    // stepping, also across a switch. Browsers without canvas filters (Safari < 18) get no glow: blurring it
+    // with CSS instead is what made the video stutter.
+    const glow = ctx && 'filter' in ctx ? ctx : null;
+    const paint = (src: CanvasImageSource, alpha: number) => {
+      if (!glow) return;
+      glow.globalAlpha = alpha;
+      glow.drawImage(src, 0, 0, glow.canvas.width, glow.canvas.height);
+    };
+    if (glow) {
+      glow.filter = 'blur(3px) saturate(1.5) brightness(.95)';
+      const poster = new Image();
+      poster.onload = () => paint(poster, 1); // the first glow, before any video frame
+      poster.src = chapters[0].poster;
+    }
+
+    // Put chapter i in video v; as in the markup, the <source> media query picks 720 or 1280.
+    const source = (src: string, media = '') => Object.assign(document.createElement('source'), { src, media, type: 'video/mp4' });
+    const load = (v: HTMLVideoElement, i: number) => {
+      const c = chapters[i];
+      const last = source(c.src1280);
+      // When the last source fails, none could play (missing or undecodable): play() then waits forever
+      last.addEventListener('error', () => { v.dataset.failed = ''; if (v === next) stay(); });
+      v.replaceChildren(source(c.src720, '(max-width: 768px)'), last);
+      v.poster = c.poster;
+      v.setAttribute('aria-label', c.label);
+      v.dataset.chapter = String(i);
+      delete v.dataset.failed;
+      v.preload = 'auto';
+      v.load();
+    };
+    const sync = () => {
+      const v = next ?? shown;
+      if (wanted && inView) {
+        if (v.paused) v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') { wanted = false; sync(); } });
+      } else videos.forEach((x) => x.pause());
+      toggle.dataset.playing = String(wanted);
+      toggle.setAttribute('aria-label', wanted ? 'Video pauzeren' : 'Video afspelen');
+    };
+    const press = (i: number) => chips.forEach((chip, j) => chip.setAttribute('aria-pressed', String(j === i)));
+    // Switch to chapter i; it takes over on its 'playing' event.
+    const go = (i: number) => {
+      const v = other();
+      if (chapterOf(v) === i && !('failed' in v.dataset)) v.currentTime = 0; else load(v, i); // a failed one tries again
+      next = v;
+      press(i);
+      sync();
+    };
+    // Call off a pending switch: the clip on screen carries on (or starts again, if it had ended)
+    function stay() {
+      next?.pause();
+      next = null;
+      press(chapterOf(shown));
+      sync();
+    }
+
+    videos.forEach((v) => {
+      v.addEventListener('playing', () => {
+        if (v !== next) return;
+        const old = shown;
+        chips[chapterOf(old)].style.removeProperty('--p');
+        shown = v;
+        next = null;
+        v.removeAttribute('aria-hidden'); // CSS fades it in
+        old.setAttribute('aria-hidden', 'true');
+        old.pause();
+        credit.textContent = chapters[chapterOf(v)].credit;
+      });
+      v.addEventListener('ended', () => { if (v === shown) go(after(chapterOf(v))); });
+      v.addEventListener('timeupdate', () => {
+        if (v !== shown || !v.duration) return;
+        const i = chapterOf(v);
+        chips[i].style.setProperty('--p', String(v.currentTime / v.duration)); // the active chip fills as it plays
+        // Fully downloaded: load the next chapter in the other video.
+        const b = v.buffered;
+        if (wanted && !next && chapterOf(other()) !== after(i) && b.length && b.end(b.length - 1) >= v.duration - .5) load(other(), after(i));
+      });
+      // Called on new video frames only, so it stops by itself while paused.
+      const onFrame = (_: number, meta: VideoFrameCallbackMetadata) => {
+        if (v === shown && meta.presentedFrames % 3 === 0) paint(v, .3);
+        v.requestVideoFrameCallback(onFrame);
+      };
+      if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(onFrame);
+    });
+    chips.forEach((chip, i) => chip.addEventListener('click', () => {
+      wanted = true;
+      if (next && i === chapterOf(shown)) stay();
+      else if (i === chapterOf(next ?? shown)) sync();
+      else go(i);
+    }));
+    toggle.addEventListener('click', () => { wanted = !wanted; sync(); });
+    // Its first callback runs sync(), which also sets the button.
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }, { threshold: 0.3 }).observe(hero);
+
+    stage.querySelector('[data-hero-controls]')?.removeAttribute('hidden');
+  }
+</script>
+
+
+<style>
+  /* ---- hero: the product video in a large frame, its colours glowing across the whole hero ---- */
+  .hero {
+    position: relative; overflow-x: clip; isolation: isolate; display: grid; align-items: center;
+    min-height: min(calc(100svh - var(--header-h)), 820px); /* svh: the screen without the phone's URL bar */
+    background: var(--navy); color: #c9d9e8;
+  }
+  /* Ambilight: the tiny canvas the script paints the (already blurred) video on, stretched over the hero and scaled
+     up so its soft edges fall outside. No CSS filter: a full-hero blur made the video stutter. (will-change on it
+     made no measurable difference.) */
+  .hero__media { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+  .hero__glow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+  /* Plain navy under the text column, so its contrast doesn't depend on the video; the glow starts beyond it */
+  .hero__media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--navy) 42%, color-mix(in srgb, var(--navy) 30%, transparent) 62%, transparent 85%);
+  }
+  /* Faint graticule over the glow and under the content: 88px squares, fading out from 20% 40%. One SVG image with
+     the fade built in, drawn once (a CSS mask-image was redone on every video frame in Firefox). */
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><defs><pattern id='g' width='88' height='88' patternUnits='userSpaceOnUse'><path d='M0 0h88v1H0zM0 1h1v87H0z' fill='white' fill-opacity='.05'/></pattern><radialGradient id='f' cx='0' cy='0' r='1' gradientTransform='translate(.2 .4) scale(.7 .9)'><stop offset='.2' stop-color='white'/><stop offset='.75' stop-color='white' stop-opacity='0'/></radialGradient><mask id='m'><rect width='100%' height='100%' fill='url(%23f)'/></mask></defs><rect width='100%' height='100%' fill='url(%23g)' mask='url(%23m)'/></svg>") 0 0 / 100% 100% no-repeat;
+  }
+  .hero__inner { display: grid; gap: 3rem; padding-block: clamp(3rem, 8vw, 6rem); align-items: center; }
+  .hero__kicker { font-weight: 500; color: var(--sky); margin-bottom: 1.25rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 4.6vw, 3.6rem); margin-bottom: 1.5rem; }
+  .hero__intro { font-size: 1.2rem; line-height: 1.55; max-width: 34ch; margin-bottom: 2rem; }
+  .hero__checks { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .14); gap: .6rem; color: #fff; font-size: 1rem; font-weight: 500; }
+
+  /* The videos, whole frame visible, UI included. A size container, so the controls follow the width of the video,
+     not of the viewport. Its own shadow: the --shadow-float token is navy-tinted and vanishes on the navy hero. */
+  .stage { position: relative; container-type: inline-size; --viewer-toolbar: calc(60 / 1280 * 100%); }
+  .stage__frame {
+    position: relative; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 1280 / 770; background: #000;
+    box-shadow: 0 40px 80px -24px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .12);
+  }
+  /* the two videos lie on top of each other; the one on screen fades in over the other */
+  .stage__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease; }
+  .stage__video[aria-hidden='true'] { opacity: 0; }
+
+  /* Controls and data source: one navy pill style (no backdrop blur: it would rerun on every video frame). The bar
+     (play/pause | a segment per chapter) sits bottom left over the video, clear of the viewer toolbar along its left
+     edge (--viewer-toolbar: 60 of 1280 px; keep it in new recordings); on a narrow video it moves under it (see the
+     container query below). The source sits bottom right, like the attribution on a map. */
+  .stage__bar, .stage__credit {
+    position: absolute; bottom: 16px; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px;
+    background: color-mix(in srgb, var(--navy) 85%, transparent);
+  }
+  .stage__bar { left: calc(var(--viewer-toolbar) + 12px); display: flex; align-items: center; gap: 4px; padding: 3px; }
+  .stage__bar[hidden] { display: none; }
+  .stage__chips { display: flex; gap: 2px; padding-left: 4px; border-left: 1px solid rgb(255 255 255 / .18); }
+  .stage__toggle, .stage__chip { border: 0; border-radius: 999px; cursor: pointer; color: #fff; background: transparent; }
+  .stage__toggle { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; flex: none; }
+  .stage__chip { --p: 0; font: inherit; font-size: 13px; font-weight: 500; line-height: 18px; padding: 6px 12px; white-space: nowrap; color: rgb(255 255 255 / .85); }
+  .stage__toggle:hover, .stage__chip:hover { background: rgb(255 255 255 / .12); }
+  .stage__chip:hover { color: #fff; }
+  /* The active segment is white where its clip has played, light where it has yet to play */
+  .stage__chip[aria-pressed='true'] {
+    color: var(--navy);
+    background: linear-gradient(90deg, #fff calc(var(--p) * 100%), rgb(255 255 255 / .7) 0);
+  }
+  .stage__toggle:focus-visible, .stage__chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .stage__toggle[data-playing='true'] .stage__play, .stage__toggle:not([data-playing='true']) .stage__pause { display: none; }
+
+  .stage__credit { right: 16px; margin: 0; padding: 3px 10px; font-size: 11px; line-height: 16px; color: rgb(255 255 255 / .9); }
+
+  @media (min-width: 900px) {
+    .hero__inner { grid-template-columns: minmax(0, 460px) 1fr; gap: 48px; padding-block: 96px; }
+    /* grow 48px into the page margin, where there is one */
+    .stage { margin-right: calc(-1 * min(48px, var(--bleed) - var(--gutter))); }
+  }
+  @media (max-width: 899px) {
+    /* Stacked: plain navy behind the text, the glow only around the video below it */
+    .hero__media::after {
+      background: linear-gradient(180deg, var(--navy) 50%, color-mix(in srgb, var(--navy) 55%, transparent) 100%);
+    }
+  }
+  /* A narrow video (phones, and the two-column layout just above 900px) has no room for both pills over it:
+     the bar goes below it, full width, with the segments sharing the space. */
+  @container (max-width: 519px) {
+    .stage__bar { position: static; margin-top: 12px; }
+    .stage__chips { flex: 1; }
+    .stage__chip { flex: 1 1 auto; padding-inline: 8px; font-size: 12px; }
+    .stage__credit { right: 8px; bottom: 8px; font-size: 10px; padding: 1px 8px; }
+  }
+</style>

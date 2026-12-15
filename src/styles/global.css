@@ -33,6 +33,7 @@
   --r-md: 10px;            /* cards, media */
   --r-lg: 14px;            /* panels, large media */
   --space: clamp(4.5rem, 9vw, 8rem);
+  --header-h: 4.5rem;      /* sticky site header */
 
   color-scheme: light dark;
 }
@@ -54,7 +55,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1.5rem); }
 body {
   margin: 0;
   font-family: var(--font);

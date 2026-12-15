@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T12:00:00.000Z",
+  "updated": "2026-12-15T12:00:00.000Z",
   "hero": {
     "title": "Kaarten voor iedereen",
     "kicker": "MapGallery, het Nederlandse kaartplatform",
@@ -12,7 +12,27 @@
     "primary": {
       "label": "Boek een demo",
       "href": "/contact/"
-    }
+    },
+    "chapters": [
+      {
+        "chip": "3D data",
+        "credit": "Kavel10",
+        "media": "mapgallery-hero-zoeken-2",
+        "label": "In MapGallery zoeken naar de 3D-mesh van Deventer, de laag toevoegen en over de binnenstad vliegen"
+      },
+      {
+        "chip": "Live data",
+        "credit": "NDOV Loket",
+        "media": "mapgallery-ov-live",
+        "label": "Live posities van treinen, bussen en trams in heel Nederland, en een bus en trein bij Utrecht Leidsche Rijn aanklikken"
+      },
+      {
+        "chip": "Statistieken",
+        "credit": "Landschapsatlas",
+        "media": "mapgallery-hero-molens",
+        "label": "In MapGallery zoeken naar molens, de kaartlaag Verdwenen molens toevoegen, inzoomen op Zaandam, een locatie aanklikken en een grafiek van de molentypen bekijken"
+      }
+    ]
   },
   "intro": {
     "title": "Dit is MapGallery",
