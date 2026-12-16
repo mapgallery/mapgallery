@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T12:00:00.000Z",
+  "updated": "2026-12-16T12:00:00.000Z",
   "hero": {
     "title": "Kaarten voor iedereen",
     "kicker": "MapGallery, het Nederlandse kaartplatform",
@@ -24,7 +24,7 @@
         "chip": "Live data",
         "credit": "NDOV Loket",
         "media": "mapgallery-ov-live",
-        "label": "Live posities van treinen, bussen en trams in heel Nederland, en een bus en trein bij Utrecht Leidsche Rijn aanklikken"
+        "label": "Live posities van treinen, bussen en trams in heel Nederland, en een trein en een tram in Utrecht aanklikken"
       },
       {
         "chip": "Statistieken",
