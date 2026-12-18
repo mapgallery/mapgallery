@@ -94,4 +94,4 @@ PDOK (Publieke Dienstverlening Op de Kaart) is het platform waarop de Nederlands
 Dat verschilt per pakket. Sommige webGIS-pakketten kunnen data bewerken, andere richten zich op raadplegen en delen. MapGallery hoort bij die tweede groep: bewerken doe je in QGIS, en in het veld met de app Cogo Collect.
 :::
 
-<a href="/contact/" class="btn">Plan een demo</a> <a href="/zo-werkt-mapgallery/" class="btn btn--outlined">Bekijk de kaartviewer</a>
+<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/zo-werkt-mapgallery/" class="btn btn--outlined">Bekijk de kaartviewer</a>

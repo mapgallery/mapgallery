@@ -11,7 +11,7 @@
     ],
     "primary": {
       "label": "Boek een demo",
-      "href": "/contact/"
+      "href": "/contact/?onderwerp=demo"
     },
     "chapters": [
       {

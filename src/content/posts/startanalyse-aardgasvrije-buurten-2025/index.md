@@ -41,4 +41,4 @@ Dankzij MapGallery kunnen gemeenten eenvoudig inzoomen op hun eigen gebied of bu
 
 MapGallery kan grote geodatabestanden en complexe kaartlagen aan, waardoor analyses op nationaal, regionaal en wijkniveau mogelijk zijn. Op de kaart wordt de informatie direct inzichtelijk, óók voor gebruikers zonder GIS-achtergrond. Bovendien laat het platform zich eenvoudig uitbreiden met lokaal verrijkte data en externe databronnen. De snelle implementatie maakte het mogelijk om het instrument tijdig beschikbaar te stellen aan gemeenten.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

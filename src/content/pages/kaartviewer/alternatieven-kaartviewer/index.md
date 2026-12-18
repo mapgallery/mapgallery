@@ -16,7 +16,7 @@ Zoek je een alternatief voor je kaartviewer of webGIS, zoals OneMap, KaartViewer
 
 OneMap en KaartViewer gaan op in Spaqo van GeoSquare. Andere kaartviewers voor gemeenten, veiligheidsregio's, waterschappen en bedrijven zijn Atlas (Delta10), GeoWeb (Sweco en Esri Nederland), GeoApps (MapGear), Tailormap (B3Partners) en ArcGIS Online (Esri). Hieronder lees je per pakket wat het is, wanneer MapGallery een goed alternatief is en wanneer het andere pakket beter past.
 
-<a href="/contact/" class="btn">Plan een demo</a> <a href="/webgis/overstappen/" class="btn btn--outlined">Zo stap je over</a>
+<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/webgis/overstappen/" class="btn btn--outlined">Zo stap je over</a>
 
 ## In het kort
 
@@ -34,7 +34,7 @@ OneMap en KaartViewer gaan op in Spaqo van GeoSquare. Andere kaartviewers voor g
 
 </div>
 
-Gebaseerd op de websites van de leveranciers, december 2026. Een streepje betekent dat de leverancier het niet vermeldt. Met "Stijl zelf aanpassen" bedoelen we dat de eindgebruiker in de viewer zelf kleuren en stijlen van een kaartlaag kan wijzigen. Zie je een fout? [Laat het ons weten](/contact/), met een link naar de bron. We passen alleen feiten aan, zoals functies, certificeringen en prijsmodel, en alleen op basis van een openbare pagina van de leverancier zelf. Na elke correctie zetten we de datum "bijgewerkt" op de nieuwe datum.
+Gebaseerd op de websites van de leveranciers, december 2026. Een streepje betekent dat de leverancier het niet vermeldt. Met "Stijl zelf aanpassen" bedoelen we dat de eindgebruiker in de viewer zelf kleuren en stijlen van een kaartlaag kan wijzigen. Zie je een fout? [Laat het ons weten](/contact/?onderwerp=vraag), met een link naar de bron. We passen alleen feiten aan, zoals functies, certificeringen en prijsmodel, en alleen op basis van een openbare pagina van de leverancier zelf. Na elke correctie zetten we de datum "bijgewerkt" op de nieuwe datum.
 
 ## Wat MapGallery biedt
 
@@ -189,7 +189,7 @@ Ja. Services via WMS, WFS, WMTS, TMS of Esri REST koppel je direct. Stijlen in S
 
 ### Kan ik een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met jouw eigen data.
+Ja, [boek een demo van 20 minuten](/contact/?onderwerp=demo). Als je wilt, maken we de demo met jouw eigen data.
 
 ### Is MapGallery toegankelijk?
 
@@ -208,4 +208,4 @@ Ja. Naast de rollen gebruiker, redacteur en beheerder stel je per gebruikersgroe
 Ja. Met de REST API automatiseer je de omgeving met een script of een AI-agent, bijvoorbeeld om datasets bij te werken of gebruikers aan te maken. Op dezelfde API bouw je eigen viewers en dashboards.
 :::
 
-<a href="/contact/" class="btn">Plan een demo</a> <a href="/webgis/overstappen/" class="btn btn--outlined">Zo stap je over</a>
+<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/webgis/overstappen/" class="btn btn--outlined">Zo stap je over</a>

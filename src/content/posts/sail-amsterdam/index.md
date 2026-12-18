@@ -43,4 +43,4 @@ MapGallery verbindt uiteenlopende informatiestromen op één kaart. Tijdens SAIL
 
 Wij zijn trots dat MapGallery een bijdrage mocht leveren aan dit vooruitstrevende project en kijken uit naar wat er nog komt. 
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

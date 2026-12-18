@@ -52,4 +52,4 @@ Op dit moment is circa 75 % van alle bouwtekeningen in West-Friesland gekoppeld 
 
 Het Westfries Archief werkt verder aan de uitrol: aanvullende functionaliteiten zoals gebruikers­gerichte voorkeurlagen, verbeterde kaart­tools en verdere uitbreiding van de digitale collectie – de kaart wordt het hart van het ontsluiten van historische gegevens in Westfriesland.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

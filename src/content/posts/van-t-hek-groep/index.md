@@ -40,4 +40,4 @@ Via MapGallery kan de organisatie:
 
 De Van 't Hek Groep blijft ook in deze oplossing ondernemend en ambitieus. Regelmatig worden nieuwe databronnen toegevoegd en nieuwe kaartlagen toegevoegd. Met MapGallery als strategische partner is de organisatie doorlopend op zoek naar verbreding of verdieping van het systeem. Ontwikkeling van nieuwe technieken maakt immers ook nieuwe usecases mogelijk. Van ’t Hek is er van overtuigd dat een modern en doorlopend innoverend GIS systeem kan leiden tot slimmer, beter en duurzamer funderen.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

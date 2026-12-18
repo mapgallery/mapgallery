@@ -62,4 +62,4 @@ Ook interne teams gebruiken dezelfde viewer om informatie te delen, plannen te b
 
 Gemeente Haarlem onderzoekt verdere uitbreidingen, zoals vector tiles, real-time datalagen en koppelingen met 3D datasets. Op die manier groeit MapGallery mee als fundament onder de open-datastrategie van de stad.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

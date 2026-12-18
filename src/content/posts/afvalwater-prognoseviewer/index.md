@@ -45,4 +45,4 @@ Daarnaast werkt het initiatief in samenwerking met [Waterketen in Beeld (WKIB)](
 -   Flexibele schaal: van nationaal overzicht tot detailniveau straat of zuiveringseenheid.
 -   Mogelijkheid tot data-download via API’s of GeoServices voor verdere integratie.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

@@ -51,4 +51,4 @@ Dankzij de combinatie van VIK en MapGallery beschikt de veiligheidsregio over:
 
 Het verhaal van VIK Drenthe laat zien hoe moderne veiligheidsregio’s datagedreven werken en profiteren van heldere kaartvisualisatie. MapGallery ondersteunt daarbij met een toegankelijke, flexibele geoviewer die direct inzetbaar is.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

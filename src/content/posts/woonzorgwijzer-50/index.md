@@ -31,4 +31,4 @@ Het resultaat is een instrument dat direct begrijpelijk is voor een brede doelgr
 
 Met MapGallery als kaartmotor staat de WoonZorgwijzer nu klaar voor de komende beleidsfase. De nieuwe versie maakt het eenvoudiger om inzichten op te halen, te delen, te presenteren en samen te verkennen.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/)**
+**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**

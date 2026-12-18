@@ -104,10 +104,10 @@ MapGallery werkt volgens de principes van Common Ground. Kaartlagen worden opgeh
 
 ### Kan ik eerst een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
+Ja, [boek een demo van 20 minuten](/contact/?onderwerp=demo). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
 :::
 
-<a href="/contact/" class="btn">Plan een demo</a> <a href="/kaartviewer/kaartviewer-keuzehulp/" class="btn btn--outlined">Kaartviewer kiezen</a>
+<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/kaartviewer/kaartviewer-keuzehulp/" class="btn btn--outlined">Kaartviewer kiezen</a>
 
 <div class="featured" lang="en">
 
