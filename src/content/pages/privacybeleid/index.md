@@ -1,7 +1,7 @@
 ---
 title: "Privacybeleid"
 date: "2026-01-24T15:19:16.094Z"
-updated: "2026-01-26T12:09:45.892Z"
+updated: "2026-12-18T09:00:00.000Z"
 excerpt: "Bij MapGallery vinden we jouw privacy belangrijk. In deze privacyverklaring leggen we op een duidelijke en begrijpelijke manier uit welke persoonsgegevens we verzamelen, waarom we dat doen en wat jouw rechten zijn."
 robots: "noindex, nofollow"
 ---
@@ -31,6 +31,7 @@ Wij verwerken alleen persoonsgegevens die nodig zijn voor onze dienstverlening. 
 -   Naam
     
 -   Zakelijk e-mailadres
+-   De inhoud van berichten die je ons via het contactformulier of per e-mail stuurt
 
 Wij verwerken geen bijzondere of gevoelige persoonsgegevens.
 
@@ -44,6 +45,7 @@ Wij gebruiken jouw persoonsgegevens voor de volgende doeleinden:
     
 -   Het leveren van onze diensten
 -   Het versturen van onze nieuwsbrief en zakelijke updates
+-   Het beantwoorden van vragen die je via het contactformulier of per e-mail stuurt
 
 De verwerking van deze gegevens is noodzakelijk voor de uitvoering van onze overeenkomst of gebeurt op basis van jouw toestemming.
 
@@ -57,6 +59,7 @@ Wij delen persoonsgegevens met:
 
 -   **LaPosta** – voor het versturen van nieuwsbrieven en e-mails
 -   **Inserve** – voor het registreren van support tickets
+-   **Zammad** – voor het afhandelen van vragen via het contactformulier en e-mail
 
 Wij verkopen jouw gegevens nooit aan derden.
 

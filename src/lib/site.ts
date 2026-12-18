@@ -11,6 +11,8 @@ export const SITE = {
   description:
     'MapGallery, het Nederlandse kaartplatform: kaartviewer voor de hele organisatie, in 2D en 3D. Gehost in Nederland, ISO 27001, vaste prijs per organisatie.',
   email: 'info@mapgallery.eu',
+  /** Zammad (helpdesk) origin: the contact form creates tickets through its web-form API. */
+  zammadUrl: 'https://mapgallery.zammad.com',
   logo: '/media/website/MapGallery-Logo-RGB-XSmall-op-transparant.png',
   address: { street: 'Verlengde Lageweg 19', room: 'Kamer 0.45', postalCode: '1628 PM', locality: 'Hoorn', country: 'NL' },
   linkedin: 'https://www.linkedin.com/company/mapgallery',

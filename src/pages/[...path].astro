@@ -7,6 +7,7 @@ import PostCard from '../components/PostCard.astro';
 import { faqLd } from '../lib/faq';
 import type { FaqEntry } from '../lib/markdown-blocks';
 import LogoBadge from '../components/LogoBadge.astro';
+import ContactForm from '../components/ContactForm.astro';
 import home from '../data/home.json';
 import {
   getPosts, tagsWithPosts, formatDate, tagName, authorName, summary, pageTitle, absUrl, addressLines,
@@ -111,6 +112,7 @@ const articleLd = post && {
           <Content />
         </div>
 
+        {page?.data.contactCard && <ContactForm />}
         {page?.data.contactCard && (
           <div class="panel contact-card">
             <div>

@@ -1,0 +1,267 @@
+---
+// Contact form that creates a ticket in Zammad through its public web-form API (the endpoints Zammad's
+// own form.js uses), without jQuery or a server of our own. Spam protection (honeypot, ALTCHA) and rate
+// limits are enforced by Zammad; the config tells us what to send. Without JS, or when Zammad is
+// unreachable or the form channel is off, the form stays hidden and the e-mail address below it remains.
+import { SITE } from '../lib/site';
+
+if (!/^https:\/\/[^/]+$/.test(SITE.zammadUrl)) throw new Error(`SITE.zammadUrl must be an https origin without a path, got "${SITE.zammadUrl}"`);
+
+// value = ?onderwerp=… in the URL; title = ticket title in Zammad
+const topics = [
+  { value: 'demo', label: 'Demo aanvragen', title: 'Demo aanvragen via website' },
+  { value: 'vraag', label: 'Vraag', title: 'Vraag via website' },
+  { value: 'support', label: 'Support', title: 'Support via website' },
+];
+---
+<div class="cf" data-zammad={SITE.zammadUrl} data-email={SITE.email}>
+  <form class="cf__form" hidden>
+    <fieldset class="cf__topics">
+      <legend>Waar gaat het over?</legend>
+      <div class="cf__chips">
+        {topics.map((t, i) => (
+          <label class="cf__chip">
+            <input type="radio" name="topic" value={t.value} data-title={t.title} checked={i === 0} />
+            <span>{t.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="cf__field">
+      <label for="cf-name">Naam</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="200" aria-describedby="cf-name-error" />
+      <p class="cf__error" id="cf-name-error" hidden></p>
+    </div>
+    <div class="cf__field">
+      <label for="cf-email">E-mailadres</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-error" />
+      <p class="cf__error" id="cf-email-error" hidden></p>
+    </div>
+    <div class="cf__field">
+      <label for="cf-body">Bericht</label>
+      <textarea id="cf-body" name="body" rows="5" required maxlength="10000" aria-describedby="cf-body-error"></textarea>
+      <p class="cf__error" id="cf-body-error" hidden></p>
+    </div>
+
+    <p class="cf__error cf__error--form" role="alert" hidden></p>
+    <div class="cf__submit">
+      <button class="btn" type="submit">Versturen</button>
+      <p class="cf__note">We gebruiken je gegevens alleen om je vraag te beantwoorden. Zie ons <a href="/privacybeleid/">privacybeleid</a>.</p>
+    </div>
+  </form>
+
+  <div class="cf__done" role="status" tabindex="-1" hidden></div>
+</div>
+
+<style>
+  .cf { margin-top: 2.5rem; }
+  .cf__form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.25rem); background: var(--soft); border-radius: var(--r-lg); }
+  .cf__form[hidden], .cf__done[hidden], .cf__error[hidden] { display: none; }
+
+  .cf__topics { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .cf__topics legend, .cf__field label { padding: 0; margin-bottom: .45rem; font-weight: 500; color: var(--ink); }
+  .cf__chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cf__chip { position: relative; cursor: pointer; }
+  /* the radio stays in the accessibility tree and takes keyboard focus; the span is what you see */
+  .cf__chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .cf__chip span {
+    display: inline-flex; padding: .5rem .95rem; border-radius: var(--r-sm);
+    background: var(--paper); border: 1px solid var(--line); color: var(--ink); font-weight: 500;
+    transition: background-color .15s, border-color .15s, color .15s;
+  }
+  .cf__chip:hover span { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+  .cf__chip input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+  .cf__chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .cf__field { display: grid; }
+  .cf__field input, .cf__field textarea {
+    width: 100%; font: inherit; color: var(--text);
+    padding: .75rem .9rem; background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: var(--r-sm);
+  }
+  .cf__field textarea { resize: vertical; min-height: 8rem; }
+  .cf__field :is(input, textarea):focus-visible { border-color: var(--blue); outline-offset: 1px; border-radius: var(--r-sm); }
+  .cf__field [aria-invalid='true'] { border-color: #c0392b; }
+  .cf__error { margin: .4rem 0 0; color: #b03a2e; font-size: .95rem; }
+  .cf__error--form { margin: 0; }
+  @media (prefers-color-scheme: dark) {
+    .cf__field [aria-invalid='true'] { border-color: #ff8a7a; }
+    .cf__error { color: #ff9d8f; }
+  }
+
+  .cf__submit { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  .cf__submit .btn { cursor: pointer; }
+  .cf__submit .btn:disabled { opacity: .6; cursor: progress; }
+  .cf__note { margin: 0; flex: 1 1 16rem; font-size: .92rem; color: var(--muted); }
+
+  .cf__done { padding: clamp(1.5rem, 4vw, 2.25rem); background: var(--soft); border-radius: var(--r-lg); font-size: 1.15rem; color: var(--ink); }
+  .cf__done p { margin: 0; }
+  .cf__done p + p { margin-top: .5rem; font-size: 1rem; color: var(--muted); }
+</style>
+
+<script>
+  type Captcha = { type?: string; challenge_url?: string; response_field?: string };
+  type Config = { enabled?: boolean; token?: string; spam_protection?: { honeypot?: { field?: string }; captcha?: Captcha } };
+  type Challenge = { algorithm: string; challenge: string; maxnumber?: number; salt: string; signature: string };
+
+  const root = document.querySelector<HTMLElement>('.cf');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const base = root.dataset.zammad!;
+    const email = root.dataset.email!;
+    const form = root.querySelector<HTMLFormElement>('.cf__form')!;
+    const done = root.querySelector<HTMLElement>('.cf__done')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const formError = form.querySelector<HTMLElement>('.cf__error--form')!;
+    // Sent to config and submit alike; Zammad only needs it to be the same and > 30 characters.
+    // Random instead of form.js's canvas fingerprint: it identifies nothing.
+    const fingerprint = crypto.randomUUID() + crypto.randomUUID();
+    const mailLink = `<a href="mailto:${email}">${email}</a>`;
+
+    const topic = new URLSearchParams(location.search).get('onderwerp');
+    const preset = topic && form.querySelector<HTMLInputElement>(`input[name=topic][value="${CSS.escape(topic)}"]`);
+    if (preset) preset.checked = true;
+    form.hidden = false;
+
+    // Config and proof-of-work start on first interaction and are reused until a submit uses them up.
+    let ready: Promise<FormData> | null = null;
+    const prepare = () => (ready ??= loadProtection());
+    form.addEventListener('focusin', () => { prepare().catch(() => {}); }, { once: true });
+
+    async function loadProtection(): Promise<FormData> {
+      const res = await fetch(`${base}/api/v1/form_config`, { method: 'POST', body: new URLSearchParams({ fingerprint }) });
+      if (!res.ok) throw new Error(`form_config ${res.status}`);
+      const config: Config = await res.json();
+      if (!config.enabled || !config.token) throw new Error('Zammad form channel is disabled');
+      const extra = new FormData();
+      extra.set('token', config.token);
+      extra.set('fingerprint', fingerprint);
+      const honeypot = config.spam_protection?.honeypot?.field;
+      if (honeypot) extra.set(honeypot, ''); // what a person leaves empty
+      const captcha = config.spam_protection?.captcha;
+      if (captcha) {
+        if (captcha.type !== 'altcha' || !captcha.challenge_url || !captcha.response_field) throw new Error(`unsupported captcha: ${captcha.type}`);
+        extra.set(captcha.response_field, await solveAltcha(captcha.challenge_url));
+      }
+      return extra;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      button.disabled = true;
+      button.textContent = 'Versturen…';
+      let extra: FormData;
+      try {
+        extra = await prepare();
+      } catch (err) {
+        console.error('Contactformulier:', err);
+        ready = null;
+        return fail(`Het formulier werkt nu even niet. Mail je vraag naar ${mailLink}.`);
+      }
+      ready = null; // token and challenge are single-use from here on
+
+      const data = new FormData();
+      const chosen = form.querySelector<HTMLInputElement>('input[name=topic]:checked');
+      data.set('name', field('name').value.trim());
+      data.set('email', field('email').value.trim());
+      data.set('body', field('body').value.trim());
+      data.set('title', chosen?.dataset.title ?? 'Contact via website');
+      for (const [k, v] of extra) data.set(k, v);
+
+      try {
+        const res = await fetch(`${base}/api/v1/form_submit`, { method: 'POST', body: data });
+        if (!res.ok) throw new Error(`form_submit ${res.status}`);
+        const result: { ticket?: { number?: string }; errors?: Record<string, string> } = await res.json();
+        if (result.ticket) return thanks(result.ticket.number);
+        showErrors(result.errors ?? {});
+      } catch (err) {
+        console.error('Contactformulier:', err);
+        fail(`Versturen lukte niet. Probeer het nog eens of mail naar ${mailLink}.`);
+      }
+      prepare().catch(() => {}); // fresh token and challenge for the next try
+    });
+
+    function field(name: string) {
+      return form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name=${name}]`)!;
+    }
+
+    const messages: Record<string, string> = {
+      name: 'Vul je naam in.',
+      email: 'Dit e-mailadres klopt niet of kan geen mail ontvangen.',
+      body: 'Schrijf je vraag of bericht.',
+    };
+
+    function showErrors(errors: Record<string, string>) {
+      let first: HTMLElement | null = null;
+      let other = false;
+      for (const key of Object.keys(errors)) {
+        const input = messages[key] && field(key);
+        if (!input) { other = true; continue; }
+        const el = document.getElementById(`cf-${key}-error`)!;
+        el.textContent = messages[key];
+        el.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        first ??= input;
+      }
+      if (other || !first) console.warn('Contactformulier:', errors);
+      if (other) fail(`Versturen lukte niet. Probeer het nog eens of mail naar ${mailLink}.`);
+      else reset();
+      first?.focus();
+    }
+
+    function clearErrors() {
+      for (const el of form.querySelectorAll<HTMLElement>('.cf__error')) el.hidden = true;
+      for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
+    }
+
+    function fail(html: string) {
+      formError.innerHTML = html;
+      formError.hidden = false;
+      reset();
+    }
+
+    function reset() {
+      button.disabled = false;
+      button.textContent = 'Versturen';
+    }
+
+    function thanks(number?: string) {
+      const p1 = document.createElement('p');
+      p1.textContent = 'Bedankt, we hebben je bericht ontvangen. We nemen op korte termijn contact met je op.';
+      done.append(p1);
+      if (number) {
+        const p2 = document.createElement('p');
+        p2.textContent = `Je ticketnummer is ${number}.`;
+        done.append(p2);
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    }
+  }
+
+  // ALTCHA proof-of-work: find the number n for which SHA-256(salt + n) is the challenge, and send it
+  // back with the server's signature. Same payload the altcha widget sends; Zammad checks it.
+  async function solveAltcha(url: string): Promise<string> {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`captcha challenge ${res.status}`);
+    const c: Challenge = await res.json();
+    if (c.algorithm !== 'SHA-256') throw new Error(`unsupported ALTCHA algorithm ${c.algorithm}`);
+    const start = performance.now();
+    const enc = new TextEncoder();
+    const max = c.maxnumber ?? 1_000_000;
+    for (let n = 0; n <= max; n++) {
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(c.salt + n)));
+      let hex = '';
+      for (const b of hash) hex += b.toString(16).padStart(2, '0');
+      if (hex === c.challenge) {
+        const took = Math.round(performance.now() - start);
+        return btoa(JSON.stringify({ algorithm: c.algorithm, challenge: c.challenge, number: n, salt: c.salt, signature: c.signature, took }));
+      }
+    }
+    throw new Error('ALTCHA challenge not solved');
+  }
+</script>
