@@ -58,8 +58,7 @@ Ja, wij maken gebruik van betrouwbare externe partijen om onze diensten goed te 
 Wij delen persoonsgegevens met:
 
 -   **LaPosta** – voor het versturen van nieuwsbrieven en e-mails
--   **Inserve** – voor het registreren van support tickets
--   **Zammad** – voor het afhandelen van vragen via het contactformulier en e-mail
+-   **Zammad** – voor het afhandelen van vragen en supporttickets via het contactformulier en e-mail
 
 Wij verkopen jouw gegevens nooit aan derden.
 
@@ -78,6 +77,7 @@ Wij bewaren persoonsgegevens niet langer dan nodig is voor het doel waarvoor ze 
 -   Accountgegevens bewaren wij zolang de zakelijke relatie loopt
     
 -   Gegevens voor de nieuwsbrief bewaren wij totdat je je uitschrijft
+-   Vragen en supporttickets die je via het contactformulier of per e-mail stuurt, bewaren wij tot 1 jaar nadat ze zijn afgehandeld
 -   Na beëindiging van de dienstverlening verwijderen of anonimiseren wij persoonsgegevens binnen een redelijke termijn, tenzij wij wettelijk verplicht zijn deze langer te bewaren
 
 * * *
