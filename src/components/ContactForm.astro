@@ -1,7 +1,7 @@
 ---
 // Contact form that creates a ticket in Zammad through its public web-form API (the endpoints Zammad's
-// own form.js uses), without jQuery or a server of our own. Spam protection (honeypot, ALTCHA) and rate
-// limits are enforced by Zammad; the config tells us what to send. Without JS, or when Zammad is
+// own form.js uses), without jQuery or a server of our own. Our own honeypot and time trap stop bots that
+// run this page; Zammad's ALTCHA, honeypot and rate limits cover direct API posts. Without JS, or when Zammad is
 // unreachable or the form channel is off, the form stays hidden and the e-mail address below it remains.
 import { SITE } from '../lib/site';
 
@@ -16,6 +16,14 @@ const topics = [
 ---
 <div class="cf" data-zammad={SITE.zammadUrl} data-email={SITE.email}>
   <form class="cf__form" hidden>
+    {/* Honeypot: off-screen, not display:none, so bots that fill every field fill this one too. A name that
+        autofill and password managers don't recognise, so they leave it empty for real visitors. First in the
+        form so the iOS keyboard's "next" arrow from the message field can't land in it. A JSX comment, so it
+        stays out of the HTML. */}
+    <div class="cf__trap" aria-hidden="true">
+      <label for="cf-hp">Laat dit veld leeg</label>
+      <input id="cf-hp" name="cf_hp" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
+    </div>
     <fieldset class="cf__topics">
       <legend>Waar gaat het over?</legend>
       <div class="cf__chips">
@@ -42,12 +50,6 @@ const topics = [
       <label for="cf-body">Bericht</label>
       <textarea id="cf-body" name="body" rows="5" required maxlength="10000" aria-describedby="cf-body-error"></textarea>
       <p class="cf__error" id="cf-body-error" hidden></p>
-    </div>
-    <!-- Honeypot: off-screen, not display:none, so bots that fill every field fill this one too. A name that
-         autofill and password managers don't recognise, so they leave it empty for real visitors. -->
-    <div class="cf__trap" aria-hidden="true">
-      <label for="cf-hp">Laat dit veld leeg</label>
-      <input id="cf-hp" name="cf_hp" type="text" tabindex="-1" autocomplete="one-time-code" data-1p-ignore data-lpignore="true" data-bwignore />
     </div>
 
     <p class="cf__error cf__error--form" role="alert" hidden></p>
@@ -136,6 +138,7 @@ const topics = [
     let ready: Promise<FormData> | null = null;
     const prepare = () => (ready ??= loadProtection());
     // Time trap: nobody types a name, address and message within MIN_FILL_MS of first touching the form.
+    // A person who gets the warning simply clicks again once that time has passed.
     const MIN_FILL_MS = 3000;
     let firstTouch = Infinity; // no focus at all counts as too fast
     form.addEventListener('focusin', () => { firstTouch = performance.now(); prepare().catch(() => {}); }, { once: true });
@@ -149,7 +152,7 @@ const topics = [
       extra.set('token', config.token);
       extra.set('fingerprint', fingerprint);
       const honeypot = config.spam_protection?.honeypot?.field;
-      if (honeypot) extra.set(honeypot, ''); // what a person leaves empty
+      if (honeypot) extra.set(honeypot, ''); // always empty: our own cf_hp field is the trap bots see
       const captcha = config.spam_protection?.captcha;
       if (captcha) {
         if (captcha.type !== 'altcha' || !captcha.challenge_url || !captcha.response_field) throw new Error(`unsupported captcha: ${captcha.type}`);
@@ -162,13 +165,9 @@ const topics = [
       e.preventDefault();
       clearErrors();
       // Honeypot filled: a bot. Thank it and send nothing, so it gets no signal to adapt to.
-      if (field('cf_hp').value) {
-        console.debug('Contactformulier: niet verstuurd (honeypot)');
-        return thanks();
-      }
-      // Too fast is probably a bot but could be a quick person: say so and let a second click through.
+      if (field('cf_hp').value) return thanks();
+      // Too fast is probably a bot but could be a quick person: say so, so they can try again in a moment.
       if (performance.now() - firstTouch < MIN_FILL_MS) {
-        firstTouch = 0;
         return fail('Dat ging snel. Controleer je bericht en klik nog een keer op Versturen.');
       }
       button.disabled = true;
