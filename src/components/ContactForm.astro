@@ -43,6 +43,12 @@ const topics = [
       <textarea id="cf-body" name="body" rows="5" required maxlength="10000" aria-describedby="cf-body-error"></textarea>
       <p class="cf__error" id="cf-body-error" hidden></p>
     </div>
+    <!-- Honeypot: off-screen, not display:none, so bots that fill every field fill this one too. A name that
+         autofill and password managers don't recognise, so they leave it empty for real visitors. -->
+    <div class="cf__trap" aria-hidden="true">
+      <label for="cf-hp">Laat dit veld leeg</label>
+      <input id="cf-hp" name="cf_hp" type="text" tabindex="-1" autocomplete="one-time-code" data-1p-ignore data-lpignore="true" data-bwignore />
+    </div>
 
     <p class="cf__error cf__error--form" role="alert" hidden></p>
     <div class="cf__submit">
@@ -74,6 +80,7 @@ const topics = [
   .cf__chip input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
   .cf__chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+  .cf__trap { position: absolute; left: -10000px; }
   .cf__field { display: grid; }
   .cf__field input, .cf__field textarea {
     width: 100%; font: inherit; color: var(--text);
@@ -128,7 +135,10 @@ const topics = [
     // Config and proof-of-work start on first interaction and are reused until a submit uses them up.
     let ready: Promise<FormData> | null = null;
     const prepare = () => (ready ??= loadProtection());
-    form.addEventListener('focusin', () => { prepare().catch(() => {}); }, { once: true });
+    // Time trap: nobody types a name, address and message within MIN_FILL_MS of first touching the form.
+    const MIN_FILL_MS = 3000;
+    let firstTouch = Infinity; // no focus at all counts as too fast
+    form.addEventListener('focusin', () => { firstTouch = performance.now(); prepare().catch(() => {}); }, { once: true });
 
     async function loadProtection(): Promise<FormData> {
       const res = await fetch(`${base}/api/v1/form_config`, { method: 'POST', body: new URLSearchParams({ fingerprint }) });
@@ -151,6 +161,16 @@ const topics = [
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearErrors();
+      // Honeypot filled: a bot. Thank it and send nothing, so it gets no signal to adapt to.
+      if (field('cf_hp').value) {
+        console.debug('Contactformulier: niet verstuurd (honeypot)');
+        return thanks();
+      }
+      // Too fast is probably a bot but could be a quick person: say so and let a second click through.
+      if (performance.now() - firstTouch < MIN_FILL_MS) {
+        firstTouch = 0;
+        return fail('Dat ging snel. Controleer je bericht en klik nog een keer op Versturen.');
+      }
       button.disabled = true;
       button.textContent = 'Versturen…';
       let extra: FormData;

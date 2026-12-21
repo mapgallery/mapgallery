@@ -20,7 +20,7 @@ npm run preview
 | Supported protocols and formats | `src/data/protocols.json` (shown on /alle-data-op-een-plek/; restart `npm run dev` after editing) |
 | Client logos (optional `href` to a customer story) | `src/data/clients.json` |
 | Menus | `src/data/menus.json` |
-| Contact form (creates tickets in Zammad) | `src/components/ContactForm.astro`; the Zammad address is `SITE.zammadUrl` in `src/lib/site.ts`. Spam protection (honeypot, ALTCHA), rate limits, the ticket group and the confirmation e-mail are set in Zammad's admin, not here. Link with `/contact/?onderwerp=demo` (or `vraag`, `support`) to preselect a topic |
+| Contact form (creates tickets in Zammad) | `src/components/ContactForm.astro`; the Zammad address is `SITE.zammadUrl` in `src/lib/site.ts`. A honeypot field in the component drops bot submits silently (the bot still sees the thank-you); a submit within `MIN_FILL_MS` of first focus asks to click again. Zammad's honeypot and ALTCHA only help against bots that post to its API directly; they, the rate limits, the ticket group and the confirmation e-mail are set in Zammad's admin, not here. Link with `/contact/?onderwerp=demo` (or `vraag`, `support`) to preselect a topic |
 | Images used in content | Next to the `index.md` that uses them, referenced as `./name.png` (Astro optimises these) |
 | Video and animated WebP for a page | `public/media/<url path>/` (served as-is, so they can't sit next to the Markdown) |
 | Site-wide images (logos, homepage screenshots) | `src/assets/site/` |
