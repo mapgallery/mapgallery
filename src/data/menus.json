@@ -17,10 +17,6 @@
       "href": null,
       "items": [
         {
-          "label": "Kaartviewers vergeleken",
-          "href": "/kaartviewer/alternatieven-kaartviewer/"
-        },
-        {
           "label": "Keuzehulp",
           "href": "/kaartviewer/kaartviewer-keuzehulp/"
         },
@@ -82,10 +78,6 @@
     {
       "label": "Nieuws",
       "href": "/tags/nieuws/"
-    },
-    {
-      "label": "Kaartviewers vergeleken",
-      "href": "/kaartviewer/alternatieven-kaartviewer/"
     },
     {
       "label": "Kaartviewer keuzehulp",
