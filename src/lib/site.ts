@@ -21,7 +21,6 @@ export const SITE = {
     'https://www.wikidata.org/wiki/Q142958525',
     'https://www.linkedin.com/company/mapgallery',
     'https://github.com/mapgallery',
-    'https://www.softwarecatalogus.nl/pakket/mapgallery',
   ],
 };
 export const ORG_ID = `${SITE.url}/#organization`;
