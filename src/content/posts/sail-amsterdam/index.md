@@ -38,6 +38,10 @@ De opzet van de digital twin en MapGallery is ook toepasbaar als blauwdruk voor 
 
 MapGallery verbindt uiteenlopende informatiestromen op één kaart. Tijdens SAIL 2025 zagen hulpdiensten, havenautoriteiten en verkeersleiders scheepsposities, drukte en meldingen in hetzelfde beeld, in plaats van in losse datasets.
 
+## Hoe kwamen de gegevens van alle partners op één kaart?
+
+Voor SAIL combineerde Veiligheidsregio Amsterdam-Amstelland eigen gegevens met onder meer scheepsinformatie van Port of Amsterdam en weergegevens van het KNMI. In het [interview met Bart Baas, oprichter van MapGallery](https://veiligheidsregioaa.nl/publish/pages/1299/magazine_sail_2025.pdf#page=9), lees je waarom de partners voor open standaarden kozen en hoe ze rekening hielden met privacy en beveiliging.
+
 ## Onze indruk
 
 > **“SAIL is een feest, maar achter de schermen is veiligheid cruciaal. MapGallery hielp ons om dat op een slimme, realtime en inzichtelijke manier waar te maken. De digital twin gaf ons overzicht en vertrouwen, niet alleen voor SAIL, maar ook voor toekomstige evenementen.”**
