@@ -67,6 +67,5 @@ export function contactSource(path: string) {
   const slug = path.split('/').filter(Boolean).pop() || 'home';
   if (slug === 'alternatieven-kaartviewer') return 'vergelijking';
   if (slug === 'kaartviewer-keuzehulp') return 'keuzehulp';
-  if (slug === 'gemaakt-met-mapgallery') return 'viewer';
   return slug;
 }

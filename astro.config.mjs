@@ -26,6 +26,7 @@ export default defineConfig({
     },
   }],
   redirects: {
+    '/gemaakt-met-mapgallery/': '/',
     '/kaartviewer-keuzehulp': '/kaartviewer/kaartviewer-keuzehulp/',
     '/klanten/gemeente-haarlem/': '/gemeente-haarlem/',
     '/license.html': '/',
