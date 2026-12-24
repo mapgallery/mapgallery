@@ -1,14 +1,16 @@
 ---
 title: "Veiligheidsregio Drenthe"
 date: "2025-12-04T11:23:02.188Z"
-updated: "2026-01-20T14:57:19.772Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen"]
 author: "b-baas"
+metaDescription: "VIK Drenthe brengt in MapGallery kaarten en actuele gegevens samen. Zo heeft Veiligheidsregio Drenthe één informatiebeeld bij incidenten en evenementen."
 lead: "Hoe VIK Drenthe met MapGallery werkt aan een duidelijker informatiebeeld"
 excerpt: "De Veiligheidsregio Drenthe (VRD) werkt dagelijks aan de veiligheid van inwoners en organisaties. Om sneller met informatie te kunnen werken, richtte VRD het Veiligheidsinformatie Knooppunt (VIK) op: een plek waar data, kaarten en analyses samenkomen ter ondersteuning van…"
 cover: "./logo.png"
 coverAlt: "Veiligheidsregio Drenthe"
 logoCover: true
+photoAlt: "Brandweerwagens en ambulance in de kazerne"
 photo: "./photo.jpg"  # bron: vrd.nl
 ---
 
@@ -51,4 +53,4 @@ Dankzij de combinatie van VIK en MapGallery beschikt de veiligheidsregio over:
 
 Het verhaal van VIK Drenthe laat zien hoe moderne veiligheidsregio’s datagedreven werken en profiteren van heldere kaartvisualisatie. MapGallery ondersteunt daarbij met een toegankelijke, flexibele geoviewer die direct inzetbaar is.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook met je partners één informatiebeeld delen zoals VIK Drenthe? [Plan een demo.](/contact/?van=klant-drenthe)**

@@ -1,9 +1,10 @@
 ---
 title: "Startanalyse aardgasvrije buurten 2025"
 date: "2025-02-01T13:40:00.000Z"
-updated: "2026-01-22T08:34:57.009Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen", "nieuws"]
 author: "b-baas"
+metaDescription: "De Startanalyse van het PBL helpt gemeenten bij de warmteopgave. In MapGallery vergelijken ze per buurt de kosten en CO₂-reductie van warmtestrategieën."
 lead: "Visualisatie & inzicht in de warmte-opgave voor gemeenten"
 excerpt: "Gemeenten in Nederland staan voor de opgave om uiterlijk eind 2026 een warmteprogramma op te stellen voor hun transitie-van-het-aardgasnetwerk. Het PBL ontwikkelde de Startanalyse aardgasvrije buurten 2025 (ASA2025) als instrument om inzicht te geven in de nationale meerkosten, energieverbruiken en…"
 cover: "./cover.webp"
@@ -41,4 +42,4 @@ Dankzij MapGallery kunnen gemeenten eenvoudig inzoomen op hun eigen gebied of bu
 
 MapGallery kan grote geodatabestanden en complexe kaartlagen aan, waardoor analyses op nationaal, regionaal en wijkniveau mogelijk zijn. Op de kaart wordt de informatie direct inzichtelijk, óók voor gebruikers zonder GIS-achtergrond. Bovendien laat het platform zich eenvoudig uitbreiden met lokaal verrijkte data en externe databronnen. De snelle implementatie maakte het mogelijk om het instrument tijdig beschikbaar te stellen aan gemeenten.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook de warmteopgave van je gemeente per buurt bekijken? [Plan een demo.](/contact/?van=klant-startanalyse)**

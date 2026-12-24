@@ -56,6 +56,7 @@ const posts = defineCollection({
     // logo pinned on it as a badge; without a photo the logo banner itself is the picture.
     logoCover: z.boolean().default(false),
     photo: image().optional(),
+    photoAlt: z.string().default(""),
   }),
 });
 

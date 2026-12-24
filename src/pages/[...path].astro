@@ -11,7 +11,7 @@ import ContactForm from '../components/ContactForm.astro';
 import home from '../data/home.json';
 import {
   getPosts, tagsWithPosts, formatDate, tagName, authorName, summary, pageTitle, absUrl, addressLines,
-  SITE, ORG_ID, type Post, type Page,
+  contactSource, SITE, ORG_ID, type Post, type Page,
 } from '../lib/site';
 
 export async function getStaticPaths() {
@@ -55,7 +55,9 @@ const hasAside = !page?.data.contactCard;
 
 // A customer story's photo beats its wide logo banner, as cover and share image.
 const photo = post?.data.photo;
-const shareImage = photo?.src ?? d.cover?.src ?? d.coverAnimated;
+const storyCover = photo ?? d.cover;
+const shareImage = post?.data.tags.includes('klantverhalen') && storyCover && storyCover.width >= 1200
+  ? storyCover.src : SITE.shareImage;
 const url = absUrl(d.path);
 const share = encodeURIComponent(url);
 const articleLd = post && {
@@ -96,7 +98,7 @@ const articleLd = post && {
     {photo ? (
       <figure class="wrap entry__cover">
         <div class="entry__photo">
-          <Image src={photo} alt="" widths={[640, 960, 1400]} sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)" quality={70} loading="eager" fetchpriority="high" />
+          <Image src={photo} alt={post?.data.photoAlt ?? ""} widths={[640, 960, 1400]} sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)" quality={70} loading="eager" fetchpriority="high" />
           {post.data.logoCover && <LogoBadge data={post.data} badgeWidth={220} />}
         </div>
       </figure>
@@ -149,7 +151,7 @@ const articleLd = post && {
         <div class="panel demo">
           <p class="demo__title">{SITE.name}</p>
           <ul class="checks demo__checks">{home.hero.checks.map((c) => <li>{c}</li>)}</ul>
-          <a class="btn demo__btn" href={home.hero.primary.href}>{home.hero.primary.label}</a>
+          <a class="btn demo__btn" href={`/contact/?van=${contactSource(d.path)}&onderwerp=demo`}>{home.hero.primary.label}</a>
           <a class="demo__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
       </aside>}

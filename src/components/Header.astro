@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import logo from '../assets/site/MapGallery-Logo-RGB-XSmall-op-transparant.png';
 import logoDark from '../assets/site/MapGallery-Logo-op-donker.png';
 import Icon from './Icon.astro';
-import { menus, SITE, isExternal } from '../lib/site';
+import { menus, SITE, isExternal, contactSource } from '../lib/site';
 
 // The logo already links home, so the "Home" menu item is left out.
 const items = menus.mainMenu.filter((i) => i.href !== '/');
@@ -49,7 +49,7 @@ const isActive = (href?: string | null) => !!href && href === current;
           )
         )}
       </ul>
-      <a class="btn site-nav__cta" href="/contact/">Contact</a>
+      <a class="btn site-nav__cta" href={`/contact/?van=${contactSource(current)}`}>Contact</a>
     </nav>
   </div>
 </header>

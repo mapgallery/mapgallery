@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:00:00.000Z",
+  "updated": "2026-12-24T12:00:00.000Z",
   "hero": {
     "title": "Kaarten voor iedereen",
     "kicker": "MapGallery, het Nederlandse kaartplatform",
@@ -11,7 +11,7 @@
     ],
     "primary": {
       "label": "Boek een demo",
-      "href": "/contact/?onderwerp=demo"
+      "href": "/contact/?van=home-hero&onderwerp=demo"
     },
     "chapters": [
       {
@@ -157,7 +157,7 @@
     "items": [
       {
         "question": "Wat is MapGallery?",
-        "answer": "MapGallery is een Nederlands kaartplatform waarmee organisaties kaarten en geodata bekijken, delen en beheren in 2D en 3D. Het brengt locatiedata uit verschillende bronnen samen in één kaartviewer in de browser, van Excel-bestanden tot landelijke datasets. Data bewerken en analyseren doe je in een GIS-pakket zoals QGIS of ArcGIS; MapGallery maakt die data toegankelijk voor de rest van de organisatie."
+        "answer": "MapGallery is een Nederlands kaartplatform waarmee organisaties kaarten en geodata bekijken, delen en beheren in 2D en 3D. MapGallery wordt ontwikkeld door MapGallery B.V. in Hoorn. Het brengt locatiedata uit verschillende bronnen samen in één kaartviewer in de browser, van Excel-bestanden tot landelijke datasets. Data bewerken en analyseren doe je in een GIS-pakket zoals QGIS of ArcGIS; MapGallery maakt die data toegankelijk voor de rest van de organisatie."
       },
       {
         "question": "Voor wie is MapGallery bedoeld?",

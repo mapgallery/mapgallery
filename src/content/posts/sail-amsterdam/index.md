@@ -1,9 +1,10 @@
 ---
 title: "Sail Amsterdam 2025"
 date: "2025-09-22T18:59:59.210Z"
-updated: "2026-01-22T08:27:27.849Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen", "nieuws"]
 author: "b-baas"
+metaDescription: "Tijdens SAIL Amsterdam 2025 volgden hulpdiensten met MapGallery de drukte en scheepsbewegingen op een live kaart van het evenement."
 lead: "MapGallery & IGV Fieldlab SAIL tijdens SAIL 2025"
 excerpt: "SAIL Amsterdam 2025 was niet zomaar een evenement, het was de tiende editie van een groots nautisch spektakel, georganiseerd in een jaar waarin de stad haar 750-jarig bestaan vierde en miljoenen bezoekers aantrok."
 cover: "./cover.webp"
@@ -43,4 +44,4 @@ MapGallery verbindt uiteenlopende informatiestromen op één kaart. Tijdens SAIL
 
 Wij zijn trots dat MapGallery een bijdrage mocht leveren aan dit vooruitstrevende project en kijken uit naar wat er nog komt. 
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook tijdens een evenement een live kaart delen met hulpdiensten? [Plan een demo.](/contact/?van=klant-sail)**

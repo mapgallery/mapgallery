@@ -1,7 +1,7 @@
 ---
 title: "WebGIS"
 date: "2026-12-01T22:30:39.035Z"
-updated: "2026-12-14T12:00:00.000Z"
+updated: "2026-12-24T12:00:00.000Z"
 excerpt: "Een webGIS is een geografisch informatiesysteem dat in de browser werkt. Je bekijkt, doorzoekt en deelt kaarten en geodata via een website, zonder software te installeren. Daardoor kunnen ook collega's zonder GIS-kennis met geodata werken."
 children: ["/webgis/overstappen/"]
 ---
@@ -64,7 +64,7 @@ Een webGIS op open standaarden kan data van verschillende bronnen combineren, en
 
 ## Waar let je op bij het kiezen van een webGIS?
 
-De belangrijkste vragen gaan over prijs (per gebruiker of per organisatie), gebruiksgemak voor collega's zonder GIS-kennis, ondersteunde standaarden, rechten, beveiliging en toegankelijkheid. In onze [keuzehulp](/kaartviewer/kaartviewer-keuzehulp/) staan 13 vragen om aan een leverancier te stellen.
+De belangrijkste vragen gaan over prijs (per gebruiker of per organisatie), gebruiksgemak voor collega's zonder GIS-kennis, ondersteunde standaarden, rechten, beveiliging en toegankelijkheid. In onze [keuzehulp](/kaartviewer/kaartviewer-keuzehulp/) staan 13 vragen om aan een leverancier te stellen. Vergelijk [OneMap, KaartViewer, Spaqo en ArcGIS Online](/kaartviewer/alternatieven-kaartviewer/) op deze punten.
 
 ## MapGallery als webGIS
 
@@ -94,4 +94,4 @@ PDOK (Publieke Dienstverlening Op de Kaart) is het platform waarop de Nederlands
 Dat verschilt per pakket. Sommige webGIS-pakketten kunnen data bewerken, andere richten zich op raadplegen en delen. MapGallery hoort bij die tweede groep: bewerken doe je in QGIS, en in het veld met de app Cogo Collect.
 :::
 
-<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/zo-werkt-mapgallery/" class="btn btn--outlined">Bekijk de kaartviewer</a>
+<a href="/contact/?van=webgis&onderwerp=demo" class="btn">Plan een demo</a> <a href="/zo-werkt-mapgallery/" class="btn btn--outlined">Bekijk de kaartviewer</a>

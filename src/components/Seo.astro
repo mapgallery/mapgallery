@@ -11,7 +11,7 @@ export interface Props {
   /** Emit canonical and og:url (off for pages like 404 that are served at many URLs). */
   canonical?: boolean;
 }
-const { title, image = SITE.logo, robots = 'index, follow', type = 'website' } = Astro.props;
+const { title, image = SITE.shareImage, robots = 'index, follow', type = 'website' } = Astro.props;
 const description = Astro.props.description?.trim() || SITE.description;
 const canonical = Astro.props.canonical === false ? undefined : absUrl(Astro.url.pathname);
 const imageUrl = absUrl(image);
@@ -27,7 +27,7 @@ const imageUrl = absUrl(image);
 {canonical && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={imageUrl} />
 <meta property="og:locale" content="nl_NL" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />

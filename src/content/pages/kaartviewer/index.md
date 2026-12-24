@@ -1,7 +1,7 @@
 ---
 title: "Kaartviewer"
 date: "2026-12-01T22:30:57.744Z"
-updated: "2026-12-14T12:00:00.000Z"
+updated: "2026-12-24T12:00:00.000Z"
 excerpt: "MapGallery is een kaartviewer voor de hele organisatie. Collega's zoeken, bekijken en delen geodata in de browser, in 2D en 3D, ook zonder GIS-kennis. Jouw bestaande geoservices koppel je direct, en je betaalt een vast bedrag per organisatie."
 children: ["/kaartviewer/alternatieven-kaartviewer/", "/kaartviewer/kaartviewer-keuzehulp/"]
 ---
@@ -104,10 +104,10 @@ MapGallery werkt volgens de principes van Common Ground. Kaartlagen worden opgeh
 
 ### Kan ik eerst een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/?onderwerp=demo). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
+Ja, [boek een demo van 20 minuten](/contact/?van=kaartviewer&onderwerp=demo). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
 :::
 
-<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/kaartviewer/kaartviewer-keuzehulp/" class="btn btn--outlined">Kaartviewer kiezen</a>
+<a href="/contact/?van=kaartviewer&onderwerp=demo" class="btn">Plan een demo</a> <a href="/kaartviewer/kaartviewer-keuzehulp/" class="btn btn--outlined">Kaartviewer kiezen</a>
 
 <div class="featured" lang="en">
 

@@ -79,7 +79,7 @@ const chapters = heroChapters(home.hero.chapters);
     <ul class="tiles">
       {features.map((f) => (
         <li class="tile stretched">
-          <Cover data={f.data} alt="" widths={[480, 720, 960]} sizes="(min-width: 1240px) 592px, (min-width: 760px) 48vw, 100vw" />
+          <Cover data={f.data} widths={[480, 720, 960]} sizes="(min-width: 1240px) 592px, (min-width: 760px) 48vw, 100vw" />
           <div class="tile__body">
             <h3><a href={f.data.path}>{f.data.title}</a></h3>
             <p>{summary(f)}</p>
@@ -122,7 +122,7 @@ const chapters = heroChapters(home.hero.chapters);
         {sectors.map((s, i) => (
           <li class="card sector stretched">
             <div class="card__media">
-              <Image src={s.photo} alt="" widths={[400, 800, 1200]} sizes={cardImageSizes} />
+              <Image src={s.photo} alt={s.story.photoAlt} widths={[400, 800, 1200]} sizes={cardImageSizes} />
               {s.story.logoCover && <LogoBadge data={s.story} />}
             </div>
             <div class="card__body">
@@ -151,7 +151,7 @@ const chapters = heroChapters(home.hero.chapters);
       <div class="cta__text">
         <h2>Zien hoe het werkt met jouw eigen data?</h2>
         <p>Boek een demo van 20 minuten. Als je wilt, gebruiken we daarin jouw eigen data.</p>
-        <a class="btn" href="/contact/?onderwerp=demo">Boek een demo</a>
+        <a class="btn" href="/contact/?van=home-onderaan&onderwerp=demo">Boek een demo</a>
       </div>
       <figure class="cta__figure">
         <Image class="cta__photo" src={teamPhoto} alt="Hulpdiensten bekijken samen een live kaart van SAIL Amsterdam 2025 in MapGallery" widths={[560, 900, 1200]} sizes="(min-width: 1240px) 580px, (min-width: 900px) 48vw, 100vw" />

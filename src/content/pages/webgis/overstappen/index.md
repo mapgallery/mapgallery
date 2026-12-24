@@ -1,7 +1,7 @@
 ---
 title: "Overstappen naar MapGallery"
 date: "2026-11-27T09:45:13.610Z"
-updated: "2026-12-14T12:00:00.000Z"
+updated: "2026-12-24T12:00:00.000Z"
 lead: "Van een andere kaartviewer naar MapGallery: services hergebruiken, SLD-stijlen importeren en gemiddeld binnen 4 weken live. Vaste prijs, geen licentie per gebruiker."
 excerpt: "Jouw bestaande geoservices en kaartstijlen neem je grotendeels mee naar MapGallery, en collega's werken er zonder training mee. Staat jouw data al in een geoservice, dan ben je gemiddeld binnen 4 weken live."
 ---
@@ -65,7 +65,7 @@ Het abonnement begint bij €5.000 per jaar. Daarnaast betaal je eenmalig voor d
 
 ### Kan ik eerst proberen?
 
-Ja. We kunnen een demo met jouw eigen data maken, en een proefperiode of pilot is ook mogelijk. [Neem contact op](/contact/?onderwerp=demo) om het te plannen.
+Ja. We kunnen een demo met jouw eigen data maken, en een proefperiode of pilot is ook mogelijk. [Neem contact op](/contact/?van=overstappen&onderwerp=demo) om het te plannen.
 
 ### Is mijn data veilig?
 
@@ -76,4 +76,4 @@ MapGallery is ISO 27001-gecertificeerd en wordt gehost in Nederlandse datacenter
 In het beheerdashboard van MapGallery zie je welke services goed werken en welke falen, en hoe de omgeving wordt gebruikt. Zo zie je in één oogopslag of een gekoppelde service van een andere partij nog reageert.
 :::
 
-<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/kaartviewer/alternatieven-kaartviewer/" class="btn btn--outlined">Vergelijk kaartviewers</a>
+<a href="/kaartviewer/alternatieven-kaartviewer/" class="btn btn--outlined">Vergelijk kaartviewers</a> <a href="/contact/?van=overstappen&onderwerp=demo" class="btn">Plan een demo</a>

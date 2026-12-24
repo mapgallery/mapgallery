@@ -1,14 +1,16 @@
 ---
 title: "Van 't Hek groep"
 date: "2026-01-21T09:18:38.215Z"
-updated: "2026-04-29T07:56:59.401Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen"]
 author: "b-baas"
+metaDescription: "Van ’t Hek Groep, een familiebedrijf in de funderingstechniek, brengt met MapGallery de locaties en gegevens van bouwprojecten in kaart."
 lead: "Geografische data als fundament voor projectsucces"
 excerpt: "De Van 't Hek Groep is een Nederlands familiebedrijf gespecialiseerd in funderingstechnieken. Met ruim 450 medewerkers werkt de organisatie aan complexe projecten door heel Nederland, van complete bouwkuipen en kadeconstructies tot innovatieve paalsystemen en grondkeringen. Vanuit kernwaarden als ambitieus,…"
 cover: "./logo.png"
 coverAlt: "Van 't Hek Groep"
 logoCover: true
+photoAlt: "Funderingsmachine op een bouwplaats tussen hoge gebouwen"
 photo: "./photo.jpg"  # bron: vanthek.nl
 ---
 
@@ -40,4 +42,4 @@ Via MapGallery kan de organisatie:
 
 De Van 't Hek Groep blijft ook in deze oplossing ondernemend en ambitieus. Regelmatig worden nieuwe databronnen toegevoegd en nieuwe kaartlagen toegevoegd. Met MapGallery als strategische partner is de organisatie doorlopend op zoek naar verbreding of verdieping van het systeem. Ontwikkeling van nieuwe technieken maakt immers ook nieuwe usecases mogelijk. Van ’t Hek is er van overtuigd dat een modern en doorlopend innoverend GIS systeem kan leiden tot slimmer, beter en duurzamer funderen.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook bouwprojecten op de kaart volgen zoals Van ’t Hek? [Plan een demo.](/contact/?van=klant-van-t-hek)**

@@ -1,14 +1,16 @@
 ---
 title: "Afvalwater Prognoseviewer"
 date: "2025-11-13T13:28:34.408Z"
-updated: "2026-04-29T10:16:36.409Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen", "nieuws"]
 author: "b-baas"
+metaDescription: "Met de Afvalwater Prognoseviewer van Het Waterschapshuis bekijken waterschappen en gemeenten in MapGallery hoeveel afvalwater ze kunnen verwachten."
 lead: "De “Afvalwater Prognoseviewer”: inzicht in de waterketen met MapGallery"
 excerpt: "Waterbeheerorganisaties in Nederland staan voor grote uitdagingen: toenemende bevolkingsgroei, veranderende bedrijfsstructuren, klimaatadaptatie, en steeds strengere Europese eisen voor afvalwaterzuivering. Voor slimme investeringen zijn prognoses nodig van hoeveel afvalwater er komt en wat de precieze samenstelling is.…"
 cover: "./logo.png"
 coverAlt: "Het Waterschapshuis"
 logoCover: true
+photoAlt: "Waterloop door een polder met digitale meetpunten"
 photo: "./photo.jpg"  # bron: hetwaterschapshuis.nl
 ---
 
@@ -45,4 +47,4 @@ Daarnaast werkt het initiatief in samenwerking met [Waterketen in Beeld (WKIB)](
 -   Flexibele schaal: van nationaal overzicht tot detailniveau straat of zuiveringseenheid.
 -   Mogelijkheid tot data-download via API’s of GeoServices voor verdere integratie.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook de verwachte hoeveelheid afvalwater per gebied bekijken? [Plan een demo.](/contact/?van=klant-afvalwater)**

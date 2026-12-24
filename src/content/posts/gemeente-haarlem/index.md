@@ -1,14 +1,16 @@
 ---
 title: "Gemeente Haarlem"
 date: "2025-11-13T13:56:34.465Z"
-updated: "2026-01-21T18:26:03.548Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen"]
 author: "b-baas"
+metaDescription: "De gemeente Haarlem gebruikt MapGallery voor open data. Zo kan de gemeente geo-informatie delen met inwoners en bedrijven, van parkeerzones tot milieudata."
 lead: "Open data toegankelijk gemaakt met MapGallery"
 excerpt: "Gemeente Haarlem beschikt over een grote hoeveelheid geografische gegevens: van wijk- en buurtindelingen tot parkeerzones, openbare ruimte-objecten en milieudata. De gemeente wilde deze informatie op een toegankelijke, visuele manier beschikbaar stellen voor inwoners, bedrijven en interne teams. Belangrijk daarbij waren:"
 cover: "./logo.png"
 coverAlt: "Gemeente Haarlem"
 logoCover: true
+photoAlt: "Gevel van het gemeentehuis van Haarlem"
 photo: "./photo.jpg"  # bron: haarlem105.nl
 ---
 
@@ -62,4 +64,4 @@ Ook interne teams gebruiken dezelfde viewer om informatie te delen, plannen te b
 
 Gemeente Haarlem onderzoekt verdere uitbreidingen, zoals vector tiles, real-time datalagen en koppelingen met 3D datasets. Op die manier groeit MapGallery mee als fundament onder de open-datastrategie van de stad.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook open geodata delen zoals de gemeente Haarlem? [Plan een demo.](/contact/?van=klant-haarlem)**

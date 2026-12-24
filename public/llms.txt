@@ -1,5 +1,5 @@
 # MapGallery WebGIS
-> MapGallery is a Dutch WebGIS platform for viewing and sharing maps and GIS data in 2D and 3D, without requiring every user to be a GIS specialist. Browser-based, OGC-compliant, and used by municipalities, safety regions, and businesses in the Netherlands.
+> MapGallery is a Dutch web mapping platform developed by MapGallery B.V. (Hoorn, the Netherlands) for viewing and sharing maps and GIS data in 2D and 3D, without requiring every user to be a GIS specialist.
 MapGallery is user-friendly (built for the whole organisation, no GIS knowledge needed), Dutch (Dutch company, Dutch-language viewer and support, hosted in the Netherlands) and works according to the Common Ground principles (data fetched at the source via open standards, no copies).
 
 ## Key Resources

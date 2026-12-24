@@ -24,6 +24,7 @@ const topics = [
       <label for="cf-hp">Laat dit veld leeg</label>
       <input id="cf-hp" name="cf_hp" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
     </div>
+    <input type="hidden" name="van" />
     <fieldset class="cf__topics">
       <legend>Waar gaat het over?</legend>
       <div class="cf__chips">
@@ -47,8 +48,13 @@ const topics = [
       <p class="cf__error" id="cf-email-error" hidden></p>
     </div>
     <div class="cf__field">
-      <label for="cf-body">Bericht</label>
-      <textarea id="cf-body" name="body" rows="5" required maxlength="10000" aria-describedby="cf-body-error"></textarea>
+      <label for="cf-org">Organisatie<span id="org-note"></span></label>
+      <input id="cf-org" name="organization" autocomplete="organization" maxlength="200" required />
+    </div>
+
+    <div class="cf__field">
+      <label for="cf-body">Bericht<span id="body-note"></span></label>
+      <textarea id="cf-body" name="body" rows="5" maxlength="10000" aria-describedby="cf-body-error"></textarea>
       <p class="cf__error" id="cf-body-error" hidden></p>
     </div>
 
@@ -129,9 +135,25 @@ const topics = [
     const fingerprint = crypto.randomUUID() + crypto.randomUUID();
     const mailLink = `<a href="mailto:${email}">${email}</a>`;
 
-    const topic = new URLSearchParams(location.search).get('onderwerp');
+    const params = new URLSearchParams(location.search);
+    const topic = params.get('onderwerp');
+    const source = params.get('van') || '';
+    const van = /^[a-z0-9-]{1,80}$/.test(source) ? source : 'direct';
+    field('van').value = van;
     const preset = topic && form.querySelector<HTMLInputElement>(`input[name=topic][value="${CSS.escape(topic)}"]`);
     if (preset) preset.checked = true;
+    const organization = field('organization');
+    const message = field('body');
+    function updateFields() {
+      const demo = !!form.querySelector('input[value="demo"]:checked');
+      organization.required = demo;
+      message.required = !demo;
+      form.querySelector('#org-note')!.textContent = demo ? '' : ' (optioneel)';
+      form.querySelector('#body-note')!.textContent = demo ? ' (optioneel)' : '';
+      clearErrors();
+    }
+    form.querySelector('.cf__topics')!.addEventListener('change', updateFields);
+    updateFields();
     form.hidden = false;
 
     // Config and proof-of-work start on first interaction and are reused until a submit uses them up.
@@ -170,6 +192,8 @@ const topics = [
       if (performance.now() - firstTouch < MIN_FILL_MS) {
         return fail('Dat ging snel. Controleer je bericht en klik nog een keer op Versturen.');
       }
+      if (organization.required && !organization.value.trim()) return fail('Vul je organisatie in.');
+      if (message.required && !message.value.trim()) return fail('Schrijf je vraag of bericht.');
       button.disabled = true;
       button.textContent = 'Versturen…';
       let extra: FormData;
@@ -184,9 +208,12 @@ const topics = [
 
       const data = new FormData();
       const chosen = form.querySelector<HTMLInputElement>('input[name=topic]:checked');
+      data.set('van', van);
+      const onderwerp = chosen?.labels?.[0]?.textContent?.trim();
       data.set('name', field('name').value.trim());
       data.set('email', field('email').value.trim());
-      data.set('body', field('body').value.trim());
+      const org = organization.value.trim();
+      data.set('body', [org && `Organisatie: ${org}`, message.value.trim()].filter(Boolean).join('\n\n'));
       data.set('title', chosen?.dataset.title ?? 'Contact via website');
       for (const [k, v] of extra) data.set(k, v);
 
@@ -194,7 +221,12 @@ const topics = [
         const res = await fetch(`${base}/api/v1/form_submit`, { method: 'POST', body: data });
         if (!res.ok) throw new Error(`form_submit ${res.status}`);
         const result: { ticket?: { number?: string }; errors?: Record<string, string> } = await res.json();
-        if (result.ticket) return thanks(result.ticket.number);
+        if (result.ticket) {
+          thanks(result.ticket.number);
+          const track = (window as Window & { plausible?: (name: string, options: object) => void }).plausible;
+          track?.('Contactformulier verstuurd', { props: { onderwerp, van } });
+          return;
+        }
         showErrors(result.errors ?? {});
       } catch (err) {
         console.error('Contactformulier:', err);
@@ -249,7 +281,7 @@ const topics = [
 
     function thanks(number?: string) {
       const p1 = document.createElement('p');
-      p1.textContent = 'Bedankt, we hebben je bericht ontvangen. We nemen op korte termijn contact met je op.';
+      p1.textContent = 'Bedankt, we hebben je bericht ontvangen. Je hoort binnen één werkdag van ons.';
       done.append(p1);
       if (number) {
         const p2 = document.createElement('p');

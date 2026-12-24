@@ -10,6 +10,27 @@ import { SITE, ORG_ID, absUrl } from '../lib/site';
 type Props = Partial<SeoProps> & { jsonLd?: object[] };
 const { title = SITE.title, jsonLd = [], ...seo } = Astro.props;
 
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': absUrl('/#software'),
+  name: SITE.name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web browser',
+  url: absUrl('/kaartviewer/'),
+  inLanguage: 'nl',
+  publisher: { '@id': ORG_ID },
+  author: { '@id': ORG_ID },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'EUR',
+    price: '5000',
+    description: 'Vaste prijs per organisatie per jaar, vanaf €5.000, ongeacht het aantal gebruikers',
+  },
+  sameAs: ['https://www.wikidata.org/wiki/Q142359511', 'https://www.softwarecatalogus.nl/pakket/mapgallery'],
+};
+const applications = ['/', '/kaartviewer/'].includes(Astro.url.pathname) ? [software] : [];
+
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -41,8 +62,17 @@ const organization = {
     <link rel="alternate" type="application/feed+json" title={SITE.title} href="/feed.json" />
     <Seo title={title} {...seo} />
     <slot name="head" />
-    <script is:inline defer data-domain="mapgallery.eu" src="https://plausible.io/js/plausible.js"></script>
-    {[organization, ...jsonLd].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+    <script is:inline defer data-domain="mapgallery.eu" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script is:inline>
+      window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+      // The outbound tracker skips mailto links because they have no host.
+      document.addEventListener('click', (event) => {
+        if (event.target.closest('a[href="mailto:info@mapgallery.eu"]')) {
+          window.plausible('Outbound Link: Click', { props: { url: 'mailto:info@mapgallery.eu' } });
+        }
+      });
+    </script>
+    {[organization, ...applications, ...jsonLd].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <a class="skip" href="#main">Naar de inhoud</a>

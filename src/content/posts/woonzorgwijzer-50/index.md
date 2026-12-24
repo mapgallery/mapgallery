@@ -1,14 +1,16 @@
 ---
 title: "WoonZorgwijzer 5.0"
 date: "2025-11-13T14:26:10.837Z"
-updated: "2026-01-20T12:57:16.641Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen"]
 author: "b-baas"
+metaDescription: "Gemeenten en provincies bekijken met de WoonZorgwijzer 5.0 in MapGallery de huidige en toekomstige zorg- en ondersteuningsbehoefte per buurt."
 lead: "Snellere en rijkere kaartanalyses voor wonen-zorgbeleid"
 excerpt: "De WoonZorgwijzer is al jaren een veelgebruikt instrument voor provincies, gemeenten, corporaties en zorg- en welzijnsinstellingen die inzicht willen krijgen in de huidige en toekomstige zorg- en ondersteuningsbehoefte van de inwoners, op wijk- en buurtniveau."
 cover: "./logo.png"
 coverAlt: "WoonZorgwijzer"
 logoCover: true
+photoAlt: "Ouderen spelen samen een kaartspel"
 photo: "./photo.jpg"  # bron: aangeleverd door MapGallery
 ---
 
@@ -31,4 +33,4 @@ Het resultaat is een instrument dat direct begrijpelijk is voor een brede doelgr
 
 Met MapGallery als kaartmotor staat de WoonZorgwijzer nu klaar voor de komende beleidsfase. De nieuwe versie maakt het eenvoudiger om inzichten op te halen, te delen, te presenteren en samen te verkennen.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook de zorgbehoefte per buurt in kaart brengen? [Plan een demo.](/contact/?van=klant-woonzorgwijzer)**

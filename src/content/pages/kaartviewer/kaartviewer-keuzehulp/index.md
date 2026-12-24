@@ -1,7 +1,7 @@
 ---
 title: "Kaartviewer keuzehulp"
 date: "2026-11-27T14:37:33.377Z"
-updated: "2026-12-14T12:00:00.000Z"
+updated: "2026-12-24T12:00:00.000Z"
 excerpt: "Een kaartviewer of geoplatform kies je meestal voor jaren. Op deze pagina staan de vragen die je een leverancier kunt stellen, waarom ze ertoe doen, en hoe MapGallery ze beantwoordt. Gebruik ze gerust ook als je andere pakketten vergelijkt."
 ---
 
@@ -124,7 +124,7 @@ Nee. Bewerken doe je in een GIS-pakket als QGIS, of in het veld met Cogo Collect
 
 ### Kan ik een demo zien?
 
-Ja, [boek een demo van 20 minuten](/contact/?onderwerp=demo). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
+Ja, [boek een demo van 20 minuten](/contact/?van=keuzehulp&onderwerp=demo). Als je wilt, maken we de demo met jouw eigen data. Een proefperiode of pilot is ook mogelijk.
 :::
 
-<a href="/contact/?onderwerp=demo" class="btn">Plan een demo</a> <a href="/kaartviewer/alternatieven-kaartviewer/" class="btn btn--outlined">Vergelijk kaartviewers</a>
+<a href="/kaartviewer/alternatieven-kaartviewer/" class="btn btn--outlined">Vergelijk kaartviewers</a> <a href="/contact/?van=keuzehulp&onderwerp=demo" class="btn">Plan een demo</a>

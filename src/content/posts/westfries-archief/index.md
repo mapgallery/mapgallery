@@ -1,14 +1,17 @@
 ---
-title: "Westfries archief"
+title: "Westfries Archief"
 date: "2025-11-13T13:29:52.651Z"
-updated: "2026-01-28T21:38:21.100Z"
+updated: "2026-12-24T12:00:00.000Z"
 tags: ["klantverhalen"]
 author: "b-baas"
+metaTitle: "Westfries Archief – historische bouwtekeningen op de kaart van West-Friesland"
+metaDescription: "Het Westfries Archief maakt historische bouwtekeningen vindbaar op de kaart van West-Friesland. Zoek in MapGallery op adres en open het bouwdossier."
 lead: "Kaart uit het verleden, inzicht voor de toekomst"
 excerpt: "Het Westfries Archief beheert een schat aan historische documenten, waaronder duizenden bouwtekeningen van gebouwen en panden in West-Friesland. De uitdaging was om deze informatie toegankelijker te maken voor een breed publiek - van onderzoekers tot burgers - en beter vindbaar…"
 cover: "./logo.png"
 coverAlt: "Westfries Archief"
 logoCover: true
+photoAlt: "Historische foto van een molen bij het water"
 photo: "./photo.jpg"  # bron: westfriesarchief.nl
 ---
 
@@ -52,4 +55,4 @@ Op dit moment is circa 75 % van alle bouwtekeningen in West-Friesland gekoppeld 
 
 Het Westfries Archief werkt verder aan de uitrol: aanvullende functionaliteiten zoals gebruikers­gerichte voorkeurlagen, verbeterde kaart­tools en verdere uitbreiding van de digitale collectie – de kaart wordt het hart van het ontsluiten van historische gegevens in Westfriesland.
 
-**Wil je weten wat MapGallery voor jouw organisatie kan betekenen? [Neem contact met ons op.](/contact/?onderwerp=vraag)**
+**Ook bouwtekeningen vindbaar maken op de kaart zoals het Westfries Archief? [Plan een demo.](/contact/?van=klant-westfries-archief)**

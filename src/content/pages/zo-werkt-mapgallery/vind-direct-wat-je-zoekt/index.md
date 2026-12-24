@@ -1,11 +1,11 @@
 ---
 title: "Vind direct wat je zoekt"
 date: "2025-09-22T07:26:33.545Z"
-updated: "2026-12-14T12:00:00.000Z"
+updated: "2026-12-24T12:00:00.000Z"
 lead: "Typ een adres, zoek een perceel, filter op eigenschappen. Eén zoekbalk doorzoekt al jouw databronnen tegelijk. Van BAG-adressen tot eigen projectgegevens."
 excerpt: "Met MapGallery zoek je, stel je een kaart samen of filter je data in een paar klikken."
 cover: "./cover.png"
-coverAlt: ""
+coverAlt: "Zoekresultaten in MapGallery op een tablet"
 metaDescription: "Nederlandse kaartviewer met één zoekbalk voor adressen, percelen, kaartlagen, metadata en gegevens in je eigen datasets."
 ---
 

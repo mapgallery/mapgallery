@@ -14,10 +14,11 @@ export const SITE = {
   /** Zammad (helpdesk) origin: the contact form creates tickets through its web-form API. */
   zammadUrl: 'https://mapgallery.zammad.com',
   logo: '/media/website/MapGallery-Logo-RGB-XSmall-op-transparant.png',
+  shareImage: '/media/website/mapgallery-deventer.jpg',
   address: { street: 'Verlengde Lageweg 19', room: 'Kamer 0.45', postalCode: '1628 PM', locality: 'Hoorn', country: 'NL' },
   linkedin: 'https://www.linkedin.com/company/mapgallery',
   sameAs: [
-    'https://www.wikidata.org/wiki/Q142359511',
+    'https://www.wikidata.org/wiki/Q142958525',
     'https://www.linkedin.com/company/mapgallery',
     'https://github.com/mapgallery',
     'https://www.softwarecatalogus.nl/pakket/mapgallery',
@@ -61,3 +62,11 @@ export const authorName = (slug: string) => {
 
 const fmt = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 export const formatDate = (d: Date) => fmt.format(d);
+
+export function contactSource(path: string) {
+  const slug = path.split('/').filter(Boolean).pop() || 'home';
+  if (slug === 'alternatieven-kaartviewer') return 'vergelijking';
+  if (slug === 'kaartviewer-keuzehulp') return 'keuzehulp';
+  if (slug === 'gemaakt-met-mapgallery') return 'viewer';
+  return slug;
+}

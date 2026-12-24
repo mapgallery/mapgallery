@@ -11,7 +11,7 @@ const { title, path, tags, date, logoCover, photo, cover, coverAnimated } = post
   {(photo || cover || coverAnimated) && (
     <div class:list={['card__media', { 'logo-panel': logoCover && !photo }]}>
       {photo
-        ? <Image src={photo} alt="" widths={[400, 800, 1200]} sizes={sizes} />
+        ? <Image src={photo} alt={post.data.photoAlt} widths={[400, 800, 1200]} sizes={sizes} />
         : <Cover data={post.data} widths={[400, 800, 1200]} sizes={sizes} />}
       {photo && logoCover && <LogoBadge data={post.data} />}
     </div>

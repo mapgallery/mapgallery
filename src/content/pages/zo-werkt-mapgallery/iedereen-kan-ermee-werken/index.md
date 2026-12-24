@@ -1,11 +1,11 @@
 ---
 title: "Eenvoudig in gebruik"
 date: "2025-09-22T07:20:15.051Z"
-updated: "2026-12-14T12:00:00.000Z"
+updated: "2026-12-24T12:00:00.000Z"
 lead: "Van bestuurder tot uitvoerder op de bouwplaats: collega's werken ermee zonder training."
 excerpt: "Met MapGallery werk je snel met geodata, ook als je geen GIS-specialist bent. De interface is ontworpen voor gebruikers van alle niveaus: van beleidsmedewerker tot data-analist, van projectleider tot communicatieadviseur."
 cover: "./cover.jpg"
-coverAlt: ""
+coverAlt: "Een gebruiker wijst op een kaart met gekleurde vlakken in MapGallery"
 metaDescription: "Met MapGallery bekijk en deel je kaarten en geodata in de browser, zonder GIS-kennis en zonder software te installeren."
 ---
 
