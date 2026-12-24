@@ -40,7 +40,9 @@ MapGallery verbindt uiteenlopende informatiestromen op één kaart. Tijdens SAIL
 
 ## Hoe kwamen de gegevens van alle partners op één kaart?
 
-Voor SAIL combineerde Veiligheidsregio Amsterdam-Amstelland eigen gegevens met onder meer scheepsinformatie van Port of Amsterdam en weergegevens van het KNMI. In het [interview met Bart Baas, oprichter van MapGallery](https://veiligheidsregioaa.nl/publish/pages/1299/magazine_sail_2025.pdf#page=9), lees je waarom de partners voor open standaarden kozen en hoe ze rekening hielden met privacy en beveiliging.
+SPOTinfo leverde de [3D-kaart die de basis vormde voor de digital twin van SAIL](https://www.spotinfo.nl/voorbeelden). Ook uCrowds gebruikte die kaart om te voorspellen hoe bezoekers zich door het evenementengebied zouden bewegen.
+
+In MapGallery combineerde Veiligheidsregio Amsterdam-Amstelland eigen gegevens met onder meer scheepsinformatie van Port of Amsterdam en weergegevens van het KNMI. In het [interview met Bart Baas, oprichter van MapGallery](https://veiligheidsregioaa.nl/publish/pages/1299/magazine_sail_2025.pdf#page=9) lees je waarom de partners voor open standaarden kozen en hoe ze rekening hielden met privacy en beveiliging.
 
 ## Onze indruk
 
